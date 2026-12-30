@@ -1,6 +1,49 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 開發 App 自學手冊 · AI Guide</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>跟 AI 一起做 App · AI Guide</title>
 <style>
 *{box-sizing:border-box}body{max-width:820px;margin:auto;padding:20px clamp(16px,4vw,36px) 80px;color:#202735;background:#fff;font:17px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}a{color:#344ca2;text-underline-offset:4px}nav,footer{display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}h1,h2,h3{line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin:32px 0 12px}h3{font-size:20px}header,article{border-bottom:1px solid #ccd3df;padding-bottom:24px}article{padding-top:16px}article:target h2{color:#344ca2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4fa;border-left:4px solid #4762ae;padding:16px;font:16px/1.7 monospace}ol{padding-left:32px}li{padding:7px 0;border-bottom:1px solid #e7ebf2}summary{cursor:pointer;color:#344ca2}iframe{width:100%;border:1px solid #bbc6dd}aside{background:#f0f7ef;padding:14px;margin:14px 0}.map{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:4px}.map a{background:#edf2fc;padding:8px 2px;font-weight:600;text-decoration:none;border-radius:5px}.map span{display:block;font-size:15px;font-weight:400}footer{margin-top:25px}button,input,textarea{max-width:100%;font:inherit}
-</style><body><nav><a href="./">AI Guide</a><a href="./#contents">章節目錄</a><a href="app-development.html#ch11">實作案例</a></nav>
-<header><h1>AI 開發 App 自學手冊</h1>
-<div class="map"><a href="app-development.html#ch1">◎ 選工具<span>確認權限</span></a>→<a href="app-development.html#ch3">✎ 訂規格<span>寫下完成條件</span></a><i></i><i></i><i>↓</i><a href="app-development.html#ch5">☑ 跑測試<span>失敗就回去改</span></a>←<a href="app-development.html#ch4">⌨ 做出網頁<span>請 AI 寫程式</span></a><i>↓</i><i></i><i></i><a href="app-development.html#ch6">↑ 發布<span>檢查線上版本</span></a>→<a href="app-development.html#ch7">↻ 加功能<span>更新規格再做</span></a></div></header><section id="contents"><h2>入門 · 工具與規格</h2><ol start="1"><li><a href="app-development.html#ch1">聊天、編輯器與 Agent</a></li><li><a href="app-development.html#ch2">AI 能看什麼？權限與個資</a></li><li><a href="app-development.html#ch3">規格驅動開發（SDD）</a></li></ol><h2>實作 · 做出單字卡</h2><ol start="4"><li><a href="app-development.html#ch4">第一個網頁如何運作</a></li><li><a href="app-development.html#ch5">看懂錯誤與自動化測試</a></li><li><a href="app-development.html#ch6">Git、GitHub 與發布</a></li></ol><h2>進階 · 維護與協作</h2><ol start="7"><li><a href="app-development.html#ch7">OpenSpec 與 Spec Kit</a></li><li><a href="app-development.html#ch8">把重複工作寫成 Agent Skills</a></li><li><a href="app-development.html#ch9">Git Worktree 與多位 AI 分工</a></li><li><a href="app-development.html#ch10">Docker 能隔離什麼</a></li></ol><h2>案例 · 三種常見問題</h2><ol start="11"><li><a href="app-development.html#ch11">Koolo 語言學習｜誰在等誰？</a></li><li><a href="app-development.html#ch12">Koolo Deck｜工作怎麼交給對的人？</a></li><li><a href="app-development.html#ch13">路況開拍圖｜照片如何對上地點？</a></li></ol></section><h2>其他練習</h2><a href="basics.html#practice">練習寫出清楚的 AI 提問</a><p><a href="practice.html">單字卡對話與飲料抽選練習</a></p></body></html>
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;text-align:center;color:#455990}
+.flow a{background:#eef3fc;padding:10px 2px;border-radius:8px;text-decoration:none;font-weight:bold}
+.flow span{font-size:15px;display:block;color:#29374b;font-weight:400}
+details{border-bottom:1px solid #dce1ea;padding:10px 0}
+summary{font-weight:bold}
+button{background:white;border:1px solid #90a4cc;color:#213f81;border-radius:8px;padding:9px 12px;display:block;width:100%;margin:8px 0;cursor:pointer;text-align:left}
+button[aria-pressed=true]{background:#e2ecff;border-color:#334f99}
+section,details{scroll-margin-top:12px}
+nav{font-size:16px;gap:8px}
+</style><body>
+<nav><b>AI Guide</b><a href="#tools">免費工具</a><a href="#quiz">情境題</a><a href="#contents">技術手冊</a></nav>
+<h1>跟 AI 做 App，哪些事要自己決定？</h1>
+<p>讓 AI 想辦法、寫程式。你來決定要解決誰的問題，親手試過，再決定下一步。點流程圖看例子。</p>
+<div class="flow" id="map">
+<a href="#s0">1 · 想法<span>誰在哪裡卡住？</span></a>→<a href="#s1">2 · 討論<span>什麼值得先做？</span></a><i></i><i></i><i>↓</i><a href="#s3">4 · 試用<span>哪裡跟想像不同？</span></a>←<a href="#s2">3 · 雛形<span>先做多小？</span></a><i>↓</i><i></i><i></i><a href="#s4">5 · 修改<span>把差異說清楚</span></a>→<a href="#s5">6 · 分享<span>別人真的能用嗎？</span></a></div>
+<aside>方向錯了，回到 ② 討論。只有細節不順，就在 ④ 試用和 ⑤ 修改之間來回。好用了，再分享。</aside>
+<details id="s0" open><summary>1 · 想法　誰在哪裡卡住？</summary><p>先描述一個你看過的動作。像「小朋友背單字時，眼睛先看到中文，根本沒機會猜」。這句話就能幫你判斷翻卡有沒有用。</p><b>可以這樣跟 AI 說</b><pre>先問我三個問題，一次一題。弄清楚誰遇到麻煩，再談功能。</pre><a href="#map">回流程圖</a></details><details id="s1" ><summary>2 · 討論　什麼值得先做？</summary><p>讓 AI 提出兩種解法，自己選一種。遮住中文和做一整套考試都能練習，但今天只想知道孩子願不願意先猜，遮住中文就夠了。</p><b>可以這樣跟 AI 說</b><pre>給我兩種做法，各說一個缺點。哪個今天就能讓孩子試？</pre><a href="#map">回流程圖</a></details><details id="s2" ><summary>3 · 雛形　先做多小？</summary><p>把想法縮成一個看得見的動作。用三張假資料做翻卡，先把登入、積分放到旁邊。先把「怎樣才算好」寫下來。</p><b>可以這樣跟 AI 說</b><pre>打開只看到 apple，點一下才看到蘋果。換下一張時藏起答案。先做這段給我試。</pre><a href="#map">回流程圖</a></details><details id="s3" ><summary>4 · 試用　哪裡跟想像不同？</summary><p>請朋友操作，先別提醒他。若他完全沒發現卡片能點，卡住的是提示。若他根本想練聽力，回到討論，重新選練習方式。</p><b>可以這樣跟 AI 說</b><pre>先別修改。根據我描述的操作，列出兩個可能原因，告訴我怎麼分辨。</pre><a href="#map">回流程圖</a></details><details id="s4" ><summary>5 · 修改　把差異說清楚</summary><p>交代剛才做了什麼、看到什麼、原本期待什麼。附上遮掉個資的截圖。保留上一版，改完用相同步驟再走一次。</p><b>可以這樣跟 AI 說</b><pre>翻開 apple 後按下一張，dog 和狗一起出現。請讓下一張先只顯示英文，保留點擊翻面的功能。</pre><a href="#map">回流程圖</a></details><details id="s5" ><summary>6 · 分享　別人真的能用嗎？</summary><p>你能打開自己的檔案，朋友未必能用你的網址。請他在自己的裝置試，問「剛剛哪一步讓你停下來？」把這個觀察帶回下一輪。</p><b>可以這樣跟 AI 說</b><pre>朋友說字太小。先幫我整理要對照的兩種字級，以及怎麼確認長單字也放得下。</pre><a href="#map">回流程圖</a></details>
+<section id="tools"><h2>第一次做，免費工具就夠了</h2>
+<p>先做一個單機網頁。AI 幫你寫，完成後網頁自己運作，不需要每次按按鈕都呼叫 AI。</p>
+<ol><li><a href="https://chatgpt.com/">ChatGPT 免費版</a>　討論做法、產生程式。免費使用有額度限制。也可以用你手邊的 AI。</li>
+<li>電腦的純文字編輯器和瀏覽器　把完整程式存成 index.html，確認檔名沒有多出 .txt，再用瀏覽器打開。只有手機也能先<a href="app-development.html#ch4">直接翻卡試玩</a>。</li>
+<li><a href="https://pages.github.com/">GitHub Pages</a>　想分享才需要。免費帳號可用公開專案放靜態網頁。只放可公開的內容，別放密碼或金鑰。<a href="app-development.html#ch6">看發布步驟</a></li></ol></section>
+<section id="quiz"><h2>如果是你，下一步怎麼做？</h2><p>以下是教學情境。選一個做法，再換另一個比較理由。</p>
+<article><h3>1 · Koolo｜小朋友一直沒開口</h3><p>AI 建議加排行榜。你還不知道孩子為什麼沉默。</p><button aria-pressed="false">先做排行榜，觀察分數</button><button aria-pressed="false">先看孩子在第一句停在哪裡</button><div role="status"></div></article><article><h3>2 · Koolo Deck｜兩個助手同時改畫面</h3><p>一位要改按鈕，另一位要改同一個按鈕的行為。</p><button aria-pressed="false">先約好按鈕名稱、行為和分工</button><button aria-pressed="false">各做一版，最後直接合併</button><div role="status"></div></article><article><h3>3 · 路況開拍圖｜照片不見了</h3><p>使用者拒絕定位後，剛拍的照片消失了。</p><button aria-pressed="false">先改善定位說明</button><button aria-pressed="false">先保留照片，讓人手選地點</button><div role="status"></div></article><article><h3>4 · AI 說修好了，手機卻沒變</h3><p>電腦上有新按鈕，朋友的手機還是舊畫面。</p><button aria-pressed="false">先確認雙方網址和版本</button><button aria-pressed="false">請 AI 重寫手機版</button><div role="status"></div></article></section>
+<h2>換你出題給 AI</h2><p>挑一題，先想好怎麼確認它真的有用。需要提示時再展開。</p>
+<details><summary>下課要玩什麼？</summary><p>做一個從三種遊戲抽一個的網頁。只剩一個選項時，會怎樣？</p></details><details><summary>明天書包要帶什麼？</summary><p>做一份可以勾選的清單。關掉再打開，勾選應該保留嗎？先決定再試。</p></details><details><summary>哪些單字要再練？</summary><p>翻卡後可以標記再練。同一張按兩次，清單裡應該有幾張？</p></details>
+<pre>我想做＿＿，因為＿＿。先和我討論最小的做法，等我選好再寫。請用一個不用登入、能離線打開的 HTML 檔完成，給我完整程式。做好後我會用＿＿來檢查。</pre>
+<script>
+const answers=[[1,"排行榜能鼓勵已經開始玩的人，卻無法告訴你孩子是否聽懂了問題。","請孩子重述老師的問題。若聽懂卻想不到回答，再試給一句開頭。"],[0,"先約好按下後要發生什麼，一位負責外觀，一位負責動作。合起來仍要按一次。","各做一版適合比較設計，直接合併時卻可能一邊改名、另一邊找不到按鈕。"],[1,"解釋用途有幫助，但使用者仍可以拒絕。拒絕後照片還是會丟失。","照片和位置可以分開處理。再試一次拒絕定位，確認照片仍在，才算修好。"],[0,"先在畫面加一個版本字樣。若兩邊不同，先查發布流程。若相同，再查手機排版。","重寫可能改到原本正常的地方。先確認朋友拿到新版，才能判斷是不是排版問題。"]]
+document.querySelectorAll('#quiz article').forEach((item,i)=>{
+ const buttons=item.querySelectorAll('button')
+ buttons.forEach((b,j)=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ item.querySelector('[role=status]').textContent=(answers[i][0]===j?'建議先做這一步。':'想想看還漏了什麼。')+answers[i][1+j]
+ })
+})
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1))
+ if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal)
+document.querySelectorAll('.flow a').forEach(a=>a.onclick=()=>{document.getElementById(a.hash.slice(1)).open=true})
+reveal()
+</script>
+<section id="contents"><h2>技術手冊 · 遇到問題再查</h2><h2>入門 · 工具與規格</h2><ol start="1"><li><a href="app-development.html#ch1">聊天、編輯器與 Agent</a></li><li><a href="app-development.html#ch2">AI 能看什麼？權限與個資</a></li><li><a href="app-development.html#ch3">規格驅動開發（SDD）</a></li></ol><h2>實作 · 做出單字卡</h2><ol start="4"><li><a href="app-development.html#ch4">第一個網頁如何運作</a></li><li><a href="app-development.html#ch5">看懂錯誤與自動化測試</a></li><li><a href="app-development.html#ch6">Git、GitHub 與發布</a></li></ol><h2>進階 · 維護與協作</h2><ol start="7"><li><a href="app-development.html#ch7">OpenSpec 與 Spec Kit</a></li><li><a href="app-development.html#ch8">把重複工作寫成 Agent Skills</a></li><li><a href="app-development.html#ch9">Git Worktree 與多位 AI 分工</a></li><li><a href="app-development.html#ch10">Docker 能隔離什麼</a></li></ol><h2>案例 · 三種常見問題</h2><ol start="11"><li><a href="app-development.html#ch11">Koolo 語言學習｜誰在等誰？</a></li><li><a href="app-development.html#ch12">Koolo Deck｜工作怎麼交給對的人？</a></li><li><a href="app-development.html#ch13">路況開拍圖｜照片如何對上地點？</a></li></ol></section><h2>其他練習</h2><a href="basics.html#practice">練習寫出清楚的 AI 提問</a><p><a href="practice.html">單字卡對話與飲料抽選練習</a></p></body></html>
