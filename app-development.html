@@ -31,11 +31,87 @@
       <aside class="outline" aria-label="課程目錄"><div class="outline-head"><strong>課程進度</strong><span class="progress-label" id="progress-label">0 / 6 完成</span></div><div class="progress" aria-hidden="true"><i id="progress-bar"></i></div><div class="lesson-list" id="lesson-list"></div></aside>
       <article class="lesson" aria-live="polite" id="lesson-panel"></article>
     </div>
-    <section class="cases" id="case-studies" aria-labelledby="case-title"><div class="cases-head"><div><div class="eyebrow">把方法帶到真實產品</div><h2 id="case-title">三種 App，三種開發重點。</h2></div><p class="cases-intro">從一條使用者流程開始，再按產品複雜度切任務。每個案例都示範先做什麼、怎麼交給 AI、如何驗收。</p></div><div class="case-grid">
-      <article class="case-card"><span class="case-index">CASE 01</span><h3>Koolo</h3><span class="case-kind">語言學習 · 即時 AI 語音</span><p class="case-problem">Koolo 有 AI 朋友、語言老師、朗讀糾音等體驗。開發時先選一條學習流程，避免一次把所有入口、語言和語音能力混在同一個大任務。</p><div class="case-block"><b>先切出一條核心流程</b><p>選情境 → 開始口說 → 顯示對話字幕與回饋 → 結束後能繼續學習。</p></div><div class="case-block"><b>怎麼分段交給 AI</b><ol><li>先接好一個老師或朋友的開課入口。</li><li>再完成 Live session 與字幕狀態。</li><li>最後加一種回饋卡，驗收斷線、重連和掛斷。</li></ol></div><div class="case-block"><b>驗收看這些</b><p>麥克風拒絕時有替代說明；語音真的有送出並收到；掛斷後狀態清乾淨；手機上按鈕與字幕不互相遮住。</p></div><div class="case-check"><b>給開發 AI 的關鍵</b>先讀現有 Live session 與通話元件，沿用生命週期，不另做第二套。</div></article>
-      <article class="case-card"><span class="case-index">CASE 02</span><h3>Koolo Deck</h3><span class="case-kind">桌面協作 · 多 AI Agent</span><p class="case-problem">Deck 是桌面多代理終端工作區。代理狀態、終端 I/O、跨代理交接是核心；Chrome 伴侶和 Telegram 是可分開接上的延伸。</p><div class="case-block"><b>先切出一條核心流程</b><p>建立一個角色 → 看見它的工作狀態 → 把任務送進終端 → 讀到執行結果。</p></div><div class="case-block"><b>怎麼分段交給 AI</b><ol><li>先用假資料做角色清單和狀態畫面。</li><li>接上一個 PTY 終端並驗證輸入輸出。</li><li>再做角色間交接；瀏覽器與 Telegram 各自獨立整合。</li></ol></div><div class="case-block"><b>驗收看這些</b><p>訊息送到指定角色、不串台；running／waiting／done 狀態有依據；權限提示仍由原 CLI 控制；關閉終端後資源確實釋放。</p></div><div class="case-check"><b>給開發 AI 的關鍵</b>先畫清角色、PTY、訊息和 UI 的責任邊界，再指定一個垂直切片。</div></article>
-      <article class="case-card"><span class="case-index">CASE 03</span><h3>路況開拍圖</h3><span class="case-kind">手機記錄 · 地圖呈現</span><p class="case-problem">把路上看到的狀況快速留下來，之後能在地圖上找回。這類產品的難點通常是拍照、定位權限和地圖資料之間的流程。</p><div class="case-block"><b>先切出一條核心流程</b><p>拍一張路況照片 → 確認位置與時間 → 加簡短註記 → 儲存後在地圖找到這筆紀錄。</p></div><div class="case-block"><b>怎麼分段交給 AI</b><ol><li>先用固定樣本資料做地圖標記與紀錄卡。</li><li>再接手機拍照、定位授權和取消流程。</li><li>最後處理照片保存、重複紀錄與弱網路情況。</li></ol></div><div class="case-block"><b>驗收看這些</b><p>拒絕定位仍能手動選位置；照片與標記對得上；離線或失敗不會丟掉已輸入內容；地圖不會顯示錯誤座標。</p></div><div class="case-check"><b>給開發 AI 的關鍵</b>先交付「一筆紀錄從建立到地圖找到」的閉環，再討論分享或即時路況。</div><div class="assumption">此案例以「拍照＋位置＋時間＋地圖紀錄」作為課程練習假設。</div></article>
-    </div></section>
+    <section class="cases" id="case-studies" aria-labelledby="case-title">
+      <div class="cases-head">
+        <div>
+          <div class="eyebrow">把方法帶到真實產品</div>
+          <h2 id="case-title">三種 App，三種開發重點。</h2>
+        </div>
+        <p class="cases-intro">從一條使用者流程開始，再按產品複雜度切任務。每個案例都示範先做什麼、怎麼交給 AI、如何驗收。</p>
+      </div>
+      <div class="case-grid">
+        <article class="case-card">
+          <span class="case-index">CASE 01</span>
+          <h3>Koolo</h3>
+          <span class="case-kind">語言學習 · 即時 AI 語音</span>
+          <p class="case-problem">Koolo 有 AI 朋友、語言老師、朗讀糾音等體驗。開發時先選一條學習流程，避免一次把所有入口、語言和語音能力混在同一個大任務。</p>
+          <div class="case-block">
+            <b>先切出一條核心流程</b>
+            <p>選情境 → 開始口說 → 顯示對話字幕與回饋 → 結束後能繼續學習。</p>
+          </div>
+          <div class="case-block">
+            <b>怎麼分段交給 AI</b>
+            <ol>
+              <li>先接好一個老師或朋友的開課入口。</li>
+              <li>再完成 Live session 與字幕狀態。</li>
+              <li>最後加一種回饋卡，驗收斷線、重連和掛斷。</li>
+            </ol>
+          </div>
+          <div class="case-block">
+            <b>驗收看這些</b>
+            <p>麥克風拒絕時有替代說明；語音真的有送出並收到；掛斷後狀態清乾淨；手機上按鈕與字幕不互相遮住。</p>
+          </div>
+          <div class="case-check"><b>給開發 AI 的關鍵</b>先讀現有 Live session 與通話元件，沿用生命週期，不另做第二套。</div>
+        </article>
+        <article class="case-card">
+          <span class="case-index">CASE 02</span>
+          <h3>Koolo Deck</h3>
+          <span class="case-kind">桌面協作 · 多 AI Agent</span>
+          <p class="case-problem">Deck 是桌面多代理終端工作區。代理狀態、終端 I/O、跨代理交接是核心；Chrome 伴侶和 Telegram 是可分開接上的延伸。</p>
+          <div class="case-block">
+            <b>先切出一條核心流程</b>
+            <p>建立一個角色 → 看見它的工作狀態 → 把任務送進終端 → 讀到執行結果。</p>
+          </div>
+          <div class="case-block">
+            <b>怎麼分段交給 AI</b>
+            <ol>
+              <li>先用假資料做角色清單和狀態畫面。</li>
+              <li>接上一個 PTY 終端並驗證輸入輸出。</li>
+              <li>再做角色間交接；瀏覽器與 Telegram 各自獨立整合。</li>
+            </ol>
+          </div>
+          <div class="case-block">
+            <b>驗收看這些</b>
+            <p>訊息送到指定角色、不串台；running／waiting／done 狀態有依據；權限提示仍由原 CLI 控制；關閉終端後資源確實釋放。</p>
+          </div>
+          <div class="case-check"><b>給開發 AI 的關鍵</b>先畫清角色、PTY、訊息和 UI 的責任邊界，再指定一個垂直切片。</div>
+        </article>
+        <article class="case-card">
+          <span class="case-index">CASE 03</span>
+          <h3>路況開拍圖</h3>
+          <span class="case-kind">手機記錄 · 地圖呈現</span>
+          <p class="case-problem">把路上看到的狀況快速留下來，之後能在地圖上找回。這類產品的難點通常是拍照、定位權限和地圖資料之間的流程。</p>
+          <div class="case-block">
+            <b>先切出一條核心流程</b>
+            <p>拍一張路況照片 → 確認位置與時間 → 加簡短註記 → 儲存後在地圖找到這筆紀錄。</p>
+          </div>
+          <div class="case-block">
+            <b>怎麼分段交給 AI</b>
+            <ol>
+              <li>先用固定樣本資料做地圖標記與紀錄卡。</li>
+              <li>再接手機拍照、定位授權和取消流程。</li>
+              <li>最後處理照片保存、重複紀錄與弱網路情況。</li>
+            </ol>
+          </div>
+          <div class="case-block">
+            <b>驗收看這些</b>
+            <p>拒絕定位仍能手動選位置；照片與標記對得上；離線或失敗不會丟掉已輸入內容；地圖不會顯示錯誤座標。</p>
+          </div>
+          <div class="case-check"><b>給開發 AI 的關鍵</b>先交付「一筆紀錄從建立到地圖找到」的閉環，再討論分享或即時路況。</div>
+          <div class="assumption">此案例以「拍照＋位置＋時間＋地圖紀錄」作為課程練習假設。</div>
+        </article>
+      </div>
+    </section>
   </main>
   <footer class="shell"><div class="footer"><span>AI Guide · 把方法學會，工具換了也能繼續做。</span><a href="./">返回 AI Guide 首頁 ↗</a></div></footer>
   <script>
