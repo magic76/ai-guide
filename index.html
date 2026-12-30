@@ -1,65 +1,350 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>跟 AI 一起做 App · AI Guide</title>
-<style>
-*{box-sizing:border-box}body{max-width:820px;margin:auto;padding:20px clamp(16px,4vw,36px) 80px;color:#202735;background:#fff;font:17px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}a{color:#344ca2;text-underline-offset:4px}nav,footer{display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}h1,h2,h3{line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin:32px 0 12px}h3{font-size:20px}header,article{border-bottom:1px solid #ccd3df;padding-bottom:24px}article{padding-top:16px}article:target h2{color:#344ca2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4fa;border-left:4px solid #4762ae;padding:16px;font:16px/1.7 monospace}ol{padding-left:32px}li{padding:7px 0;border-bottom:1px solid #e7ebf2}summary{cursor:pointer;color:#344ca2}iframe{width:100%;border:1px solid #bbc6dd}aside{background:#f0f7ef;padding:14px;margin:14px 0}.map{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:4px}.map a{background:#edf2fc;padding:8px 2px;font-weight:600;text-decoration:none;border-radius:5px}.map span{display:block;font-size:15px;font-weight:400}footer{margin-top:25px}button,input,textarea{max-width:100%;font:inherit}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Guide — 用 Muse AI 從 0 做出你的第一個真實 App</title>
+  <meta name="description" content="零基礎也能照做的 AI 開發實戰網站。用 Muse AI + GitHub + Cloudflare 做出個人化日曆，每週分享 AI 新聞與實戰心得。" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-indigo-700 transition">AI</span>
+        <span class="font-bold text-slate-900 tracking-tight text-base sm:text-lg">AI Guide</span>
+      </a>
 
-.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;text-align:center;color:#455990}
-.flow a{background:#eef3fc;padding:10px 2px;border-radius:8px;text-decoration:none;font-weight:bold}
-.flow span{font-size:15px;display:block;color:#29374b;font-weight:400}
-details{border-bottom:1px solid #dce1ea;padding:10px 0}
-summary{font-weight:bold}
-button{background:white;border:1px solid #90a4cc;color:#213f81;border-radius:8px;padding:9px 12px;display:block;width:100%;margin:8px 0;cursor:pointer;text-align:left}
-button[aria-pressed=true]{background:#e2ecff;border-color:#334f99}
-section,details{scroll-margin-top:12px}
-nav{font-size:16px;gap:8px}
-.path a{display:block;border-bottom:1px solid #d8deea;padding:12px 0;text-decoration:none}.path span{display:block;color:#3f4b60;padding-left:2.3em}.unit{padding-bottom:32px}h1{font-size:clamp(24px,5vw,32px)}</style><body>
-<nav><b>AI Guide</b><a href="#courses">選課</a><a href="#tools">工具</a><a href="#quiz">練習</a><a href="#contents">手冊</a></nav>
-<main id="courses"><h1>怎麼跟 AI 一起把點子做出來？</h1><p>你可以只帶著一個困擾開始。第一次用 AI，從第 1 課跟著對話。已經有作品，就選現在卡住的地方。</p>
-<div class="path"><a href="#course1"><b>01　我不知道怎麼問</b><span>把模糊的想法說清楚 →</span></a><a href="#course2"><b>02　AI 給了好多建議，我不會選</b><span>跟 AI 一起選方向 →</span></a><a href="#course3"><b>03　我有方向，但做不出第一版</b><span>讓 AI 做出能試的作品 →</span></a><a href="#course4"><b>04　AI 說改好了，結果還是不對</b><span>把問題找出來再修改 →</span></a><a href="#course5"><b>05　我做完了，想給別人用</b><span>分享作品，觀察別人怎麼用 →</span></a></div>
-<h2>一起做 App 的流程</h2></main>
-<article class="unit" id="course1" hidden><a href="#courses">← 全部課程</a><h1>第 1 課　把模糊的想法說清楚</h1><p>想幫孩子學英文，卻不知道要做什麼。先讓 AI 當訪問你的人。打開平常用的 AI 聊天室，打出第一句，送出後等它問。</p><h2>試著這樣聊</h2><p>下面是對話範例。AI 的回答可能不同，挑符合自己情況的話接著說。</p><b>你先說</b><pre>我想讓孩子每天練英文，但不知道從哪開始。先問我一個問題，等我回答再問下一個。</pre><b>AI 可能會問或建議</b><p>孩子上次練習時，在哪裡停下來？</p><b>你再補一句</b><pre>他看到中文就直接念答案。我想讓他先猜一次。</pre><aside>即使只知道「他不想玩」也能回答。請 AI 把你說過的事和它的猜測分開。</aside><h2>換你試</h2><p>換成自己的生活小麻煩。請 AI 用一句話重述，再挑出一個它理解錯的地方。</p><p><a href="basics.html#practice">練習整理提問 ↗</a></p><details><summary>做完了嗎？展開對照</summary><p>能說出誰、在什麼時候、遇到哪個麻煩。還不確定怎麼做也可以。</p></details><footer><a href="#courses">回選課</a><a href="#course2">下一課 · 跟 AI 一起選方向 →</a></footer></article><article class="unit" id="course2" hidden><a href="#courses">← 全部課程</a><h1>第 2 課　跟 AI 一起選方向</h1><p>想讓孩子先猜英文單字的意思。先說出你最在意的事，才有辦法比較兩個做法。</p><h2>試著這樣聊</h2><p>下面是對話範例。AI 的回答可能不同，挑符合自己情況的話接著說。</p><b>你先說</b><pre>請給兩種讓孩子先猜答案的做法。各說一個好處和一個麻煩，先別寫程式。</pre><b>AI 可能會問或建議</b><p>可以翻卡，也可以做四選一。翻卡不用準備其他選項，但要自己判斷對錯。選擇題能計分，但要另外想三個答案。</p><b>你再補一句</b><pre>今天只想觀察孩子會不會先猜，先做翻卡。請說說打開後他會看到什麼。</pre><aside>如果 AI 又列十個功能，請它只比較「哪個能最快看見孩子先猜一次」。</aside><h2>換你試</h2><p>假設老師明天需要統計全班答對幾題，你還會選翻卡嗎？</p><p><a href="app-development.html#ch3">把方向寫成規格 ↗</a></p><details><summary>做完了嗎？展開對照</summary><p>能說明一個取捨。例如需要自動計分時，選擇題就值得多花時間準備。</p></details><footer><a href="#courses">回選課</a><a href="#course3">下一課 · 讓 AI 做出能試的作品 →</a></footer></article><article class="unit" id="course3" hidden><a href="#courses">← 全部課程</a><h1>第 3 課　讓 AI 做出能試的作品</h1><p>把第一版縮到一個能親手檢查的動作。先想好按下去之前和之後，畫面各長什麼樣子。</p><h2>試著這樣聊</h2><p>下面是對話範例。AI 的回答可能不同，挑符合自己情況的話接著說。</p><b>你先說</b><pre>做一個單字卡網頁。先顯示 apple，點一下才顯示蘋果。按下一張換成 dog，藏起中文。請給我一個能直接打開的 index.html 檔。</pre><b>AI 可能會問或建議</b><p>我可以再加登入、分數和排行榜。</p><b>你再補一句</b><pre>先保留兩張卡就好。請告訴我怎麼打開，還有哪些地方你沒試過。</pre><aside>只拿到程式碼時，用電腦純文字編輯器存成 index.html，再用瀏覽器打開。手機可以先用下方範例。</aside><h2>換你試</h2><p>把兩張卡換成你喜歡的動物。先翻第一張，再換下一張。</p><p><a href="app-development.html#ch4">開啟可玩的單字卡與下載範例 ↗</a></p><details><summary>做完了嗎？展開對照</summary><p>第一張能翻開，第二張只看到英文。能按出這兩個結果就完成了第一版。</p></details><footer><a href="#courses">回選課</a><a href="#course4">下一課 · 把問題找出來再修改 →</a></footer></article><article class="unit" id="course4" hidden><a href="#courses">← 全部課程</a><h1>第 4 課　把問題找出來再修改</h1><p>先分清楚是方向不對，還是某個操作不對。想練聽力卻做成閱讀，要回去談方向。翻卡漏出答案，才需要修操作。</p><h2>試著這樣聊</h2><p>下面是對話範例。AI 的回答可能不同，挑符合自己情況的話接著說。</p><b>你先說</b><pre>直接換卡時正常，翻開 apple 再換卡時，狗就出現了。先比較這兩條路，說明可能原因。</pre><b>AI 可能會問或建議</b><p>可能是程式還記得上一張已翻開。</p><b>你再補一句</b><pre>請只修換卡時忘記藏起答案的問題。改完把兩條路都試一次，說明結果。</pre><aside>若 AI 看不到你的檔案，請貼上相關程式或附上去除個資的截圖。猜測要用操作確認。</aside><h2>換你試</h2><p>開啟下方兩個版本，先猜哪一個會失敗，再分別按「跑檢查」。</p><p><a href="app-development.html#ch5">比較有錯與修正後的版本 ↗</a></p><details><summary>做完了嗎？展開對照</summary><p>能解釋為什麼只試直接換卡，會漏掉先翻開再換卡的錯誤。</p></details><footer><a href="#courses">回選課</a><a href="#course5">下一課 · 分享作品，觀察別人怎麼用 →</a></footer></article><article class="unit" id="course5" hidden><a href="#courses">← 全部課程</a><h1>第 5 課　分享作品，觀察別人怎麼用</h1><p>先把手機交給朋友，請他找出 dog 的意思。不要先示範。觀察他第一個碰哪裡。</p><h2>試著這樣聊</h2><p>下面是對話範例。AI 的回答可能不同，挑符合自己情況的話接著說。</p><b>你先說</b><pre>朋友打開後一直等答案出現。請先提出兩個可能原因，每個原因配一個可以觀察的動作。</pre><b>AI 可能會問或建議</b><p>他可能不知道卡片能點，也可能正在想答案。</p><b>你再補一句</b><pre>我問他剛才在等什麼，他說不知道能點。請加上「點一下看答案」，保留原本玩法。</pre><aside>想遠端分享，可以傳網頁檔，或用 GitHub Pages 發布公開練習。自己電腦上的檔案路徑，朋友無法直接開啟。</aside><h2>換你試</h2><p>請另一位朋友用自己的手機開啟作品。只說目標，記下他在哪裡停住。</p><p><a href="app-development.html#ch6">查看發布步驟 ↗</a></p><details><summary>做完了嗎？展開對照</summary><p>朋友能自己開啟並翻卡。若卡住，把觀察到的動作帶回第 4 課。</p></details><footer><a href="#courses">回選課</a><a href="#quiz">挑戰情境題 →</a></footer></article>
-<div id="reference"><div class="flow" id="map">
-<a href="#s0">1 · 想法<span>誰在哪裡卡住？</span></a>→<a href="#s1">2 · 討論<span>什麼值得先做？</span></a><i></i><i></i><i>↓</i><a href="#s3">4 · 試用<span>哪裡跟想像不同？</span></a>←<a href="#s2">3 · 雛形<span>先做多小？</span></a><i>↓</i><i></i><i></i><a href="#s4">5 · 修改<span>把差異說清楚</span></a>→<a href="#s5">6 · 分享<span>別人真的能用嗎？</span></a></div>
-<aside>方向錯了，回到 ② 討論。只有細節不順，就在 ④ 試用和 ⑤ 修改之間來回。好用了，再分享。</aside>
-<details id="s0" open><summary>1 · 想法　誰在哪裡卡住？</summary><p>先描述一個你看過的動作。像「小朋友背單字時，眼睛先看到中文，根本沒機會猜」。這句話就能幫你判斷翻卡有沒有用。</p><b>可以這樣跟 AI 說</b><pre>先問我三個問題，一次一題。弄清楚誰遇到麻煩，再談功能。</pre><a href="#map">回流程圖</a></details><details id="s1" ><summary>2 · 討論　什麼值得先做？</summary><p>讓 AI 提出兩種解法，自己選一種。遮住中文和做一整套考試都能練習，但今天只想知道孩子願不願意先猜，遮住中文就夠了。</p><b>可以這樣跟 AI 說</b><pre>給我兩種做法，各說一個缺點。哪個今天就能讓孩子試？</pre><a href="#map">回流程圖</a></details><details id="s2" ><summary>3 · 雛形　先做多小？</summary><p>把想法縮成一個看得見的動作。用三張假資料做翻卡，先把登入、積分放到旁邊。先把「怎樣才算好」寫下來。</p><b>可以這樣跟 AI 說</b><pre>打開只看到 apple，點一下才看到蘋果。換下一張時藏起答案。先做這段給我試。</pre><a href="#map">回流程圖</a></details><details id="s3" ><summary>4 · 試用　哪裡跟想像不同？</summary><p>請朋友操作，先別提醒他。若他完全沒發現卡片能點，卡住的是提示。若他根本想練聽力，回到討論，重新選練習方式。</p><b>可以這樣跟 AI 說</b><pre>先別修改。根據我描述的操作，列出兩個可能原因，告訴我怎麼分辨。</pre><a href="#map">回流程圖</a></details><details id="s4" ><summary>5 · 修改　把差異說清楚</summary><p>交代剛才做了什麼、看到什麼、原本期待什麼。附上遮掉個資的截圖。保留上一版，改完用相同步驟再走一次。</p><b>可以這樣跟 AI 說</b><pre>翻開 apple 後按下一張，dog 和狗一起出現。請讓下一張先只顯示英文，保留點擊翻面的功能。</pre><a href="#map">回流程圖</a></details><details id="s5" ><summary>6 · 分享　別人真的能用嗎？</summary><p>你能打開自己的檔案，朋友未必能用你的網址。請他在自己的裝置試，問「剛剛哪一步讓你停下來？」把這個觀察帶回下一輪。</p><b>可以這樣跟 AI 說</b><pre>朋友說字太小。先幫我整理要對照的兩種字級，以及怎麼確認長單字也放得下。</pre><a href="#map">回流程圖</a></details>
-<section id="tools"><h2>第一次做，免費工具就夠了</h2>
-<p>先做一個單機網頁。AI 幫你寫，完成後網頁自己運作，不需要每次按按鈕都呼叫 AI。</p>
-<ol><li><a href="https://chatgpt.com/">ChatGPT 免費版</a>　討論做法、產生程式。免費使用有額度限制。也可以用你手邊的 AI。</li>
-<li>電腦的純文字編輯器和瀏覽器　把完整程式存成 index.html，確認檔名沒有多出 .txt，再用瀏覽器打開。只有手機也能先<a href="app-development.html#ch4">直接翻卡試玩</a>。</li>
-<li><a href="https://pages.github.com/">GitHub Pages</a>　想分享才需要。免費帳號可用公開專案放靜態網頁。只放可公開的內容，別放密碼或金鑰。<a href="app-development.html#ch6">看發布步驟</a></li></ol></section>
-<section id="quiz"><h2>如果是你，下一步怎麼做？</h2><p>以下是教學情境。選一個做法，再換另一個比較理由。</p>
-<article><h3>1 · Koolo｜小朋友一直沒開口</h3><p>AI 建議加排行榜。你還不知道孩子為什麼沉默。</p><button aria-pressed="false">先做排行榜，觀察分數</button><button aria-pressed="false">先看孩子在第一句停在哪裡</button><div role="status"></div></article><article><h3>2 · Koolo Deck｜兩個助手同時改畫面</h3><p>一位要改按鈕，另一位要改同一個按鈕的行為。</p><button aria-pressed="false">先約好按鈕名稱、行為和分工</button><button aria-pressed="false">各做一版，最後直接合併</button><div role="status"></div></article><article><h3>3 · 路況開拍圖｜照片不見了</h3><p>使用者拒絕定位後，剛拍的照片消失了。</p><button aria-pressed="false">先改善定位說明</button><button aria-pressed="false">先保留照片，讓人手選地點</button><div role="status"></div></article><article><h3>4 · AI 說修好了，手機卻沒變</h3><p>電腦上有新按鈕，朋友的手機還是舊畫面。</p><button aria-pressed="false">先確認雙方網址和版本</button><button aria-pressed="false">請 AI 重寫手機版</button><div role="status"></div></article></section>
-<h2>換你出題給 AI</h2><p>挑一題，先想好怎麼確認它真的有用。需要提示時再展開。</p>
-<details><summary>下課要玩什麼？</summary><p>做一個從三種遊戲抽一個的網頁。只剩一個選項時，會怎樣？</p></details><details><summary>明天書包要帶什麼？</summary><p>做一份可以勾選的清單。關掉再打開，勾選應該保留嗎？先決定再試。</p></details><details><summary>哪些單字要再練？</summary><p>翻卡後可以標記再練。同一張按兩次，清單裡應該有幾張？</p></details>
-<pre>我想做＿＿，因為＿＿。先和我討論最小的做法，等我選好再寫。請用一個不用登入、能離線打開的 HTML 檔完成，給我完整程式。做好後我會用＿＿來檢查。</pre>
-<script>
-const answers=[[1,"排行榜能鼓勵已經開始玩的人，卻無法告訴你孩子是否聽懂了問題。","請孩子重述老師的問題。若聽懂卻想不到回答，再試給一句開頭。"],[0,"先約好按下後要發生什麼，一位負責外觀，一位負責動作。合起來仍要按一次。","各做一版適合比較設計，直接合併時卻可能一邊改名、另一邊找不到按鈕。"],[1,"解釋用途有幫助，但使用者仍可以拒絕。拒絕後照片還是會丟失。","照片和位置可以分開處理。再試一次拒絕定位，確認照片仍在，才算修好。"],[0,"先在畫面加一個版本字樣。若兩邊不同，先查發布流程。若相同，再查手機排版。","重寫可能改到原本正常的地方。先確認朋友拿到新版，才能判斷是不是排版問題。"]]
-document.querySelectorAll('#quiz article').forEach((item,i)=>{
- const buttons=item.querySelectorAll('button')
- buttons.forEach((b,j)=>b.onclick=()=>{
- buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
- item.querySelector('[role=status]').textContent=(answers[i][0]===j?'建議先做這一步。':'想想看還漏了什麼。')+answers[i][1+j]
- })
-})
-function reveal(){
- const target=document.getElementById(location.hash.slice(1))
- if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
-}
-window.addEventListener('hashchange',reveal)
-document.querySelectorAll('.flow a').forEach(a=>a.onclick=()=>{document.getElementById(a.hash.slice(1)).open=true})
-reveal()
-</script>
-<section id="contents"><h2>技術手冊 · 遇到問題再查</h2><h2>入門 · 工具與規格</h2><ol start="1"><li><a href="app-development.html#ch1">聊天、編輯器與 Agent</a></li><li><a href="app-development.html#ch2">AI 能看什麼？權限與個資</a></li><li><a href="app-development.html#ch3">規格驅動開發（SDD）</a></li></ol><h2>實作 · 做出單字卡</h2><ol start="4"><li><a href="app-development.html#ch4">第一個網頁如何運作</a></li><li><a href="app-development.html#ch5">看懂錯誤與自動化測試</a></li><li><a href="app-development.html#ch6">Git、GitHub 與發布</a></li></ol><h2>進階 · 維護與協作</h2><ol start="7"><li><a href="app-development.html#ch7">OpenSpec 與 Spec Kit</a></li><li><a href="app-development.html#ch8">把重複工作寫成 Agent Skills</a></li><li><a href="app-development.html#ch9">Git Worktree 與多位 AI 分工</a></li><li><a href="app-development.html#ch10">Docker 能隔離什麼</a></li></ol><h2>案例 · 三種常見問題</h2><ol start="11"><li><a href="app-development.html#ch11">Koolo 語言學習｜誰在等誰？</a></li><li><a href="app-development.html#ch12">Koolo Deck｜工作怎麼交給對的人？</a></li><li><a href="app-development.html#ch13">路況開拍圖｜照片如何對上地點？</a></li></ol></section><h2>其他練習</h2><a href="basics.html#practice">練習寫出清楚的 AI 提問</a><p><a href="practice.html">單字卡對話與飲料抽選練習</a></p></div><script>
-function selectCourse(){
- const id=location.hash.slice(1)
- const selected=document.getElementById(id)
- const lesson=selected?.classList.contains('unit')
- document.querySelectorAll('.unit').forEach(el=>el.hidden=el!==selected)
- document.getElementById('courses').hidden=!!lesson
- document.getElementById('reference').hidden=!!lesson
- document.title=lesson?selected.querySelector('h1').textContent+' · AI Guide':'跟 AI 做 App · AI Guide'
- if(selected)selected.scrollIntoView()
- else window.scrollTo(0,0)
-}
-window.addEventListener('hashchange',selectCourse)
-selectCourse()
-</script></body></html>
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white text-slate-900 shadow-sm transition">首頁</a>
+        <a href="app-development.html" class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition">實戰：個人化日曆</a>
+        <a href="news.html" class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition">AI 新聞</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#newsletterSection" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-600 transition shadow-sm">
+          免費訂閱
+        </a>
+        <button type="button" id="mobileMenuBtn" aria-label="開啟選單" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">首頁</a>
+      <a href="app-development.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">實戰：個人化日曆</a>
+      <a href="news.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">AI 新聞</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-14 sm:pb-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            零基礎實戰 · Muse AI + GitHub + Cloudflare
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.18]">
+            不用背一行語法，<br />
+            今晚就做出能放上手機的 <span class="text-indigo-600">真實 App</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            這裡不講枯燥的程式定義，也不做無聊的單字卡。直接看我用這套流程做出的 <strong class="text-slate-900">koolo.app</strong>，再跟著 6 關實戰，從 0 做出你的專屬<strong class="text-slate-900">個人化日曆</strong>。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="app-development.html" class="px-5 py-3.5 rounded-xl bg-indigo-600 text-white font-bold text-sm sm:text-base hover:bg-indigo-700 transition shadow-md shadow-indigo-600/20">
+              開始做我的個人化日曆 →
+            </a>
+            <a href="#showcaseSection" class="px-5 py-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm sm:text-base hover:border-slate-300 hover:bg-slate-50 transition">
+              先看 koolo.app 實作案例
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 pt-2">
+            <span>✓ 10 分鐘看到第一個畫面</span>
+            <span>✓ 全程使用免費部署方案</span>
+            <span>✓ 適合完全沒寫過程式的新手</span>
+          </div>
+        </div>
+
+        <!-- Interactive Mini Calendar Preview -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-200/60 overflow-hidden">
+            <div id="miniCalHeader" class="px-5 py-4 bg-indigo-600 text-white flex items-center justify-between transition-colors">
+              <div>
+                <p class="text-xs opacity-85 font-medium">今晚就能做出的成品預覽</p>
+                <h2 class="text-lg font-bold tracking-tight">2027 年 1 月 · 我的日曆</h2>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-white/20 font-semibold">可點擊試玩</span>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs text-slate-500 mr-1">主題色</span>
+                  <button type="button" data-theme="indigo" class="theme-dot w-5 h-5 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-indigo-600" aria-label="靛藍"></button>
+                  <button type="button" data-theme="orange" class="theme-dot w-5 h-5 rounded-full bg-orange-500" aria-label="暖橘"></button>
+                  <button type="button" data-theme="emerald" class="theme-dot w-5 h-5 rounded-full bg-emerald-600" aria-label="森林綠"></button>
+                  <button type="button" data-theme="slate" class="theme-dot w-5 h-5 rounded-full bg-slate-800" aria-label="極簡黑"></button>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                  <input type="checkbox" id="miniHolidayToggle" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  顯示台灣連假
+                </label>
+              </div>
+
+              <div>
+                <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400 mb-1.5">
+                  <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                </div>
+                <div id="miniCalGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span id="miniSelectedLabel" class="text-xs font-bold text-slate-800">1 月 1 日（元旦）</span>
+                  <span id="miniCountdownBadge" class="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">新年第一天</span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="miniNoteInput" type="text" placeholder="幫這天加一句備忘..." class="flex-1 text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white focus:outline-none focus:border-indigo-500" />
+                  <button type="button" id="miniNoteSaveBtn" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-indigo-600 transition">儲存</button>
+                </div>
+                <p id="miniNoteDisplay" class="text-xs text-slate-600 min-h-[1rem]"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Stack Strip -->
+    <section class="border-y border-slate-200/80 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 text-indigo-600 font-black flex items-center justify-center">1</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">用 Muse AI 寫出畫面</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">用白話說出你想要的功能，讓 AI 直接在你的電腦建檔、改版、修錯。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-slate-100 text-slate-800 font-black flex items-center justify-center">2</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">用 GitHub 當存檔點</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">每次做完一個小功能就存檔，AI 不小心改壞也能一秒回到上一版。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-orange-50 text-orange-600 font-black flex items-center justify-center">3</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">用 Cloudflare 免費上線</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">連上 GitHub 自動部署，馬上拿到專屬網址，手機打開直接加到主畫面。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Real Case: koolo.app -->
+    <section id="showcaseSection" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Real Case Study</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">真實上線的作品，也是這樣做出來的</h2>
+        </div>
+        <p class="text-sm text-slate-500 max-w-md">
+          不是紙上談兵的練習題。已經上線運作的 <strong class="text-slate-800">koolo.app</strong>，核心也是用同一套「講清楚需求 → AI 實作 → 存檔 → 上線」循環一步步長出來的。
+        </p>
+      </div>
+
+      <article class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 grid md:grid-cols-12 gap-6 items-center hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-100/50 transition">
+        <div class="md:col-span-5 h-48 sm:h-56 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 p-6 flex flex-col justify-between text-white">
+          <span class="self-start text-xs font-bold px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm">已上線產品 · koolo.app</span>
+          <div>
+            <p class="text-2xl font-black tracking-tight">Koolo 語言學習</p>
+            <p class="text-xs sm:text-sm text-white/90 mt-1">AI 語音口說練習 × 自我探索 × 網頁小遊戲</p>
+          </div>
+        </div>
+        <div class="md:col-span-7 space-y-4">
+          <div class="space-y-2">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">從一個單頁按鈕，長成完整上線的語言學習平台</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              一開始並沒有寫什麼複雜架構，只是想做一個「按下開始 → 語音通話 → 結束」的口說練習工具。靠著每次只加一個明確小功能、測完沒壞就存檔上線，慢慢長成現在的 <strong>koolo.app</strong>。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs text-slate-600">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold">AI 語音對話</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold">互動網頁遊戲</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold">跨裝置上線運作</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://koolo.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-indigo-600 transition">
+              實際打開 koolo.app ↗
+            </a>
+            <button type="button" id="openKooloModalBtn" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold transition">
+              看幕後怎麼開始做的 →
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Newsletter Box -->
+    <section id="newsletterSection" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-10 grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 space-y-2">
+          <span class="inline-block text-xs font-bold text-indigo-300">每週一封 · 零廢話</span>
+          <h2 class="text-2xl sm:text-3xl font-black">訂閱 AI 新聞與新實戰教學</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            每週精選真正值得關注的 AI 開發工具更新，外加新的 0→1 實戰教學通知。
+          </p>
+        </div>
+        <div class="md:col-span-5">
+          <form class="subscribe-form space-y-2.5">
+            <input type="email" required placeholder="輸入你的 Email（例如 you@example.com）" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-slate-400 text-sm focus:outline-none focus:border-indigo-400" />
+            <button type="submit" class="w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition">
+              免費訂閱電子報
+            </button>
+            <p class="subscribe-msg text-xs text-emerald-300 hidden"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Koolo Behind-the-Scenes Modal -->
+  <div id="kooloModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">已上線產品 · koolo.app</span>
+          <h3 class="text-xl font-black text-slate-900 mt-1.5">Koolo 語言學習是怎麼開始的？</h3>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="關閉" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        一開始也沒有寫什麼複雜架構，只是想做一個「按下按鈕就能練口說」的單頁工具。靠著每次只加一個明確小功能、測完沒壞就存檔上線，慢慢長成包含語音對話、自我探索與小遊戲的完整網站。
+      </p>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+        <p class="text-xs font-bold text-slate-800 mb-1">新手可以學走的重點</p>
+        <p class="text-xs text-slate-600 leading-relaxed">別想著第一天就做出完美產品。先讓核心功能動起來，你才會真的有動力繼續改下一版。</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="closeModal2Btn" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">關閉</button>
+        <a href="app-development.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">我也來做第一個作品 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast opacity-0 pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <footer class="border-t border-slate-200/80 bg-white mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>AI Guide · 用 AI 做出真實能用的 App</span>
+      <span>Muse AI · GitHub · Cloudflare</span>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const themes = {
+        indigo: { header: 'bg-indigo-600', selected: 'bg-indigo-600 text-white', ring: 'ring-indigo-600' },
+        orange: { header: 'bg-orange-500', selected: 'bg-orange-500 text-white', ring: 'ring-orange-500' },
+        emerald: { header: 'bg-emerald-600', selected: 'bg-emerald-600 text-white', ring: 'ring-emerald-600' },
+        slate: { header: 'bg-slate-800', selected: 'bg-slate-800 text-white', ring: 'ring-slate-800' }
+      };
+      const holidaysJan2027 = { 1: '元旦', 2: '連假', 3: '連假' };
+      const calState = {
+        theme: 'indigo',
+        showHolidays: true,
+        selectedDay: 1,
+        notes: {
+          1: '做出我的第一個 AI 個人化日曆！',
+          15: '把日曆放上 Cloudflare Pages'
+        }
+      };
+
+      function renderMiniCal() {
+        const header = document.getElementById('miniCalHeader');
+        header.className = 'px-5 py-4 text-white flex items-center justify-between transition-colors ' + themes[calState.theme].header;
+
+        const grid = document.getElementById('miniCalGrid');
+        grid.innerHTML = '';
+        for (let i = 0; i < 5; i++) grid.appendChild(document.createElement('div'));
+        for (let d = 1; d <= 31; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSel = d === calState.selectedDay;
+          const holiday = calState.showHolidays && holidaysJan2027[d];
+          const hasNote = Boolean(calState.notes[d]);
+          btn.className = 'relative h-9 rounded-lg flex flex-col items-center justify-center font-semibold transition ' +
+            (isSel ? themes[calState.theme].selected : 'hover:bg-slate-100 text-slate-700');
+          btn.innerHTML = '<span>' + d + '</span>' +
+            (holiday ? '<span class="text-[9px] leading-none ' + (isSel ? 'text-white/90' : 'text-rose-500') + '">' + holiday + '</span>' : '') +
+            (hasNote ? '<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full ' + (isSel ? 'bg-white' : 'bg-indigo-500') + '"></span>' : '');
+          btn.addEventListener('click', () => {
+            calState.selectedDay = d;
+            renderMiniCal();
+          });
+          grid.appendChild(btn);
+        }
+
+        const holText = calState.showHolidays && holidaysJan2027[calState.selectedDay]
+          ? '（' + holidaysJan2027[calState.selectedDay] + '）'
+          : '';
+        document.getElementById('miniSelectedLabel').textContent = '1 月 ' + calState.selectedDay + ' 日' + holText;
+        document.getElementById('miniCountdownBadge').textContent = calState.selectedDay === 1 ? '新年第一天' : '第 ' + calState.selectedDay + ' 天';
+        const noteText = calState.notes[calState.selectedDay] || '';
+        document.getElementById('miniNoteInput').value = noteText;
+        document.getElementById('miniNoteDisplay').textContent = noteText ? '📌 ' + noteText : '這天還沒有備忘，打一句試試看！';
+      }
+
+      document.querySelectorAll('.theme-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          calState.theme = dot.getAttribute('data-theme');
+          document.querySelectorAll('.theme-dot').forEach((d) => {
+            d.classList.remove('ring-2', 'ring-offset-2', 'ring-indigo-600', 'ring-orange-500', 'ring-emerald-600', 'ring-slate-800');
+          });
+          dot.classList.add('ring-2', 'ring-offset-2', themes[calState.theme].ring);
+          renderMiniCal();
+        });
+      });
+
+      document.getElementById('miniHolidayToggle').addEventListener('change', (e) => {
+        calState.showHolidays = e.target.checked;
+        renderMiniCal();
+      });
+
+      document.getElementById('miniNoteSaveBtn').addEventListener('click', () => {
+        const val = document.getElementById('miniNoteInput').value.trim();
+        if (val) {
+          calState.notes[calState.selectedDay] = val;
+          window.showToast('已儲存 1/' + calState.selectedDay + ' 備忘');
+        } else {
+          delete calState.notes[calState.selectedDay];
+          window.showToast('已清除 1/' + calState.selectedDay + ' 備忘');
+        }
+        renderMiniCal();
+      });
+
+      const modal = document.getElementById('kooloModal');
+      document.getElementById('openKooloModalBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('closeModal2Btn').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      renderMiniCal();
+    })();
+  </script>
+</body>
+</html>
