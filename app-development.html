@@ -241,7 +241,7 @@
           </li>
           <li class="flex gap-3">
             <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-            <div><strong>連上 Cloudflare Pages</strong>：登入 Cloudflare → 左側選 <strong>Workers &amp; Pages</strong> → <strong>Create</strong> → <strong>Pages</strong> → <strong>Connect to Git</strong> → 選 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">my-calendar</code>，建置指令全部留空，直接按部署。</div>
+            <div><strong>連上 Cloudflare Pages</strong>：登入 Cloudflare → 左側選 <strong>Workers &amp; Pages</strong> → <strong>Create</strong> → <strong>Pages</strong> → <strong>Connect to Git</strong> → 選 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">my-calendar</code>，建置指令留空、輸出目錄填 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">.</code>，直接按部署。</div>
           </li>
           <li class="flex gap-3">
             <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
@@ -262,8 +262,18 @@
           </label>
         </div>
         <p class="text-sm text-indigo-100 leading-relaxed">
-          你剛走完的 6 關（看目標 → 做第一版 → 客製化 → 存檔除錯 → 上線 → 看真實案例），跟我開發 <strong>koolo.app</strong> 的核心流程一模一樣。差別只在於專案變大時，我們會把需求拆得更細、加上自動化檢查。
+          你剛走完的這 4 步（白話描述 → AI 實作 → 存檔除錯 → Cloudflare 上線），跟我開發 <strong>koolo.app</strong> 的核心流程一模一樣。差別只在於專案變大時，我們會把需求拆得更細、加上自動化檢查。
         </p>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold">Cloudflare 不只負責把網頁放上網</h3>
+          <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">把它想成一間小工作室：Pages 是展示作品的地方，D1 是放資料的資料庫，Pages Functions 是接收請求、處理事情的 API。三個接起來，就能做出「有人填表單 → API 收到 → 資料存進資料庫」的完整功能。</p>
+          <div class="grid sm:grid-cols-3 gap-2 text-xs">
+            <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">Pages · 網站基礎設施</strong><span class="text-indigo-100">放網頁、接網址、每次推送自動更新。</span></div>
+            <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">D1 · 資料庫</strong><span class="text-indigo-100">保存使用者之後還要查回來的資料。</span></div>
+            <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">Functions · API</strong><span class="text-indigo-100">接表單、檢查內容，再決定要怎麼存資料。</span></div>
+          </div>
+          <p class="text-xs text-indigo-100 leading-relaxed">這個網站的訂閱表單就是一個現成例子：瀏覽器呼叫 <code class="text-white">/api/subscribe</code>，Function 檢查 Email，再把它寫進 D1。個人化日曆現在先存在你的瀏覽器；要換手機也看得到，才需要把資料改存到 D1。</p>
+        </div>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="index.html#showcaseSection" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold hover:bg-indigo-50 transition">
             回首頁看 koolo.app 案例

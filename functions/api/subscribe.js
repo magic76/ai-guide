@@ -1,38 +1,42 @@
 /**
  * Cloudflare Pages Function: POST /api/subscribe
  *
- * Optional bindings in Cloudflare Pages Settings:
- * - D1 Database binding: DB (table: subscribers(id, email, created_at))
- * - Environment variables: RESEND_API_KEY, RESEND_FROM
+ * Required Pages binding: D1 database named DB, with subscribers table.
+ * Optional secrets: RESEND_API_KEY and RESEND_FROM for a welcome email.
  */
-export async function onRequestPost(context) {
-  const { request, env } = context;
-  const headers = { 'Content-Type': 'application/json; charset=utf-8' };
+export async function onRequestPost({ request, env }) {
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store'
+  };
+  const respond = (body, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers });
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return respond({ error: '請提供有效的 JSON 資料' }, 400);
+  }
+
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return respond({ error: '請輸入正確的 Email 格式' }, 400);
+  }
+
+  if (!env.DB) {
+    return respond({ error: '訂閱服務尚未設定，請稍後再試' }, 503);
+  }
 
   try {
-    const body = await request.json();
-    const email = (body.email || '').trim().toLowerCase();
+    const result = await env.DB.prepare(
+      'INSERT OR IGNORE INTO subscribers (email, created_at) VALUES (?, ?)'
+    )
+      .bind(email, new Date().toISOString())
+      .run();
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return new Response(JSON.stringify({ error: '請輸入正確的 Email 格式' }), {
-        status: 400,
-        headers
-      });
-    }
-
-    if (!env.DB) {
-      return new Response(JSON.stringify({ error: '訂閱服務尚未設定，請稍後再試' }), { status: 503, headers });
-    }
-
-    // Save the subscription before sending the optional welcome email.
-    await env.DB.prepare(
-        'INSERT OR IGNORE INTO subscribers (email, created_at) VALUES (?, ?)'
-      )
-        .bind(email, new Date().toISOString())
-        .run();
-
-    // Send a welcome email when Resend is configured.
-    if (env.RESEND_API_KEY && env.RESEND_FROM) {
+    // Do not send another welcome email when someone submits the same address again.
+    if (result.meta?.changes > 0 && env.RESEND_API_KEY && env.RESEND_FROM) {
       const mailResponse = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -47,18 +51,12 @@ export async function onRequestPost(context) {
         })
       });
       if (!mailResponse.ok) {
-        return new Response(JSON.stringify({ ok: true, message: '訂閱已保存，但歡迎信寄送失敗' }), { status: 200, headers });
+        return respond({ ok: true, message: '已加入電子報名單，歡迎信暫時寄不出去' });
       }
     }
 
-    return new Response(
-      JSON.stringify({ ok: true, message: `✓ 訂閱成功！已加入 ${email}` }),
-      { status: 200, headers }
-    );
-  } catch (err) {
-    return new Response(JSON.stringify({ error: '伺服器處理失敗，請稍後再試' }), {
-      status: 500,
-      headers
-    });
+    return respond({ ok: true, message: '訂閱成功！你已加入 AI Guide 電子報名單。' });
+  } catch {
+    return respond({ error: '伺服器處理失敗，請稍後再試' }, 500);
   }
 }
