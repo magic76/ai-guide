@@ -45,8 +45,9 @@
       .case-block b{font-size:14px}
       .case-check{font-size:14px;line-height:1.6}
       .assumption{font-size:12px}
-      .footer{font-size:12px}
+      .flow-map{padding:18px 15px;border-radius:18px;margin-bottom:14px}.flow-map h2{font-size:25px}.flow-lead{font-size:15px;line-height:1.6}.flow-steps,.bigger-steps{grid-template-columns:minmax(0,1fr);gap:18px}.flow-step{min-height:70px;padding:12px 13px}.flow-steps li:not(:last-child)::after,.bigger-steps li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-18px;transform:translate(50%,50%)}.loop-note{font-size:13px}.bigger-intro{display:grid;gap:1px}.flow-hint{font-size:13px}.footer{font-size:12px}
     }
+    .flow-map{margin:0 0 18px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:22px}.flow-kicker{font-size:11px;font-weight:750;letter-spacing:.08em;color:var(--purple)}.flow-map h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.045em;margin:7px 0}.flow-lead{font-size:15px;color:#606166;margin:0 0 18px}.flow-steps,.bigger-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}.flow-steps{grid-template-columns:repeat(4,minmax(0,1fr))}.flow-steps li,.bigger-steps li{position:relative;min-width:0}.flow-steps li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translate(50%,-50%);color:#9a96bc;font-weight:800;z-index:1}.flow-step{width:100%;height:100%;min-height:98px;border:1px solid #e8e5f6;background:#faf9ff;border-radius:15px;text-align:left;padding:12px;display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;align-content:center;align-items:center}.flow-step:hover,.flow-step:focus-visible{border-color:var(--purple);background:var(--lav)}.flow-number{grid-row:1/3;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff;font-size:12px;font-weight:750}.flow-step strong{font-size:13px;line-height:1.35}.flow-step small{font-size:11px;color:#73747a;line-height:1.4;margin-top:3px}.loop-note{margin:11px 0 18px;color:#5b4fbe;font-size:13px;font-weight:700}.loop-note span{font-size:18px;margin-right:4px}.bigger-flow{border-top:1px solid var(--line);padding-top:15px}.bigger-intro{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.bigger-intro strong{font-size:14px}.bigger-intro span,.flow-hint{font-size:12px;color:#73747a}.bigger-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.bigger-steps .flow-step{min-height:76px;background:#f7f7f4;border-color:#ecebe5}.bigger-steps li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translate(50%,-50%);color:#9a9b91;font-weight:800;z-index:1}.flow-hint{margin:11px 0 0}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -55,6 +56,27 @@
   <main class="shell">
     <section class="hero"><div><div class="eyebrow">AI Guide · 動手做系列</div><h1>用一句話，<br>做出第一個 App。</h1><p>不用先懂程式。先做出一個能玩的飲料抽選器，成功一次，再慢慢加上你自己的點子和功能。</p></div><div class="time-card"><strong>6 個小任務</strong><span>約 30 分鐘 · 先玩再深入</span></div></section>
     <div class="promise"><b>這堂課的成果</b><span>先用一句話做出「今天喝什麼？」小 App，再一路加上個人風格、實用功能，最後學會怎麼讓 AI 開發更大的產品。</span></div>
+    <section class="flow-map" aria-labelledby="flow-title">
+      <div class="flow-kicker">先看全貌</div>
+      <h2 id="flow-title">AI 開發的心法，其實很簡單。</h2>
+      <p class="flow-lead">你說想做什麼，AI 先做一版；你自己試，再告訴它哪裡要改。</p>
+      <ol class="flow-steps" aria-label="AI 開發小循環">
+        <li><button class="flow-step" type="button" data-flow-lesson="0"><span class="flow-number">1</span><strong>說出一個點子</strong><small>「我想做一個……」</small></button></li>
+        <li><button class="flow-step" type="button" data-flow-lesson="0"><span class="flow-number">2</span><strong>請 AI 先做出來</strong><small>先做最簡單的版本</small></button></li>
+        <li><button class="flow-step" type="button" data-flow-lesson="0"><span class="flow-number">3</span><strong>自己打開來玩</strong><small>看看它是不是你想的樣子</small></button></li>
+        <li><button class="flow-step" type="button" data-flow-lesson="1"><span class="flow-number">4</span><strong>告訴 AI 哪裡要改</strong><small>不滿意就再試一次</small></button></li>
+      </ol>
+      <div class="loop-note"><span aria-hidden="true">↶</span> 不滿意，就回去告訴 AI「哪裡改成什麼」。</div>
+      <div class="bigger-flow">
+        <div class="bigger-intro"><strong>想做更大的 App？</strong><span>把下面幾件事一個一個做好。</span></div>
+        <ol class="bigger-steps" aria-label="完整 App 開發流程">
+          <li><button class="flow-step" type="button" data-flow-lesson="3"><span class="flow-number">5</span><strong>拆成小事情</strong><small>先挑最重要的一件</small></button></li>
+          <li><button class="flow-step" type="button" data-flow-lesson="4"><span class="flow-number">6</span><strong>請 AI 一件件完成</strong><small>做一段，就試一段</small></button></li>
+          <li><button class="flow-step" type="button" data-flow-lesson="5"><span class="flow-number">7</span><strong>試好用，再分享</strong><small>找別人也來試試看</small></button></li>
+        </ol>
+      </div>
+      <p class="flow-hint">點流程裡任何一步，就能直接看這一步怎麼做。</p>
+    </section>
     <div class="layout">
       <aside class="outline" aria-label="課程目錄"><div class="outline-head"><strong>課程進度</strong><span class="progress-label" id="progress-label">0 / 6 完成</span></div><div class="progress" aria-hidden="true"><i id="progress-bar"></i></div><div class="lesson-list" id="lesson-list"></div></aside>
       <article class="lesson" aria-live="polite" id="lesson-panel"></article>
@@ -157,7 +179,7 @@
         prompt:"請幫我做一個「今天喝什麼？」飲料抽選器。\n\n我想要：\n- 一個簡潔、可愛、手機上好操作的單頁 App\n- 畫面上有標題、一句簡短說明和「幫我抽一杯」按鈕\n- 按下按鈕後，從珍珠奶茶、拿鐵、烏龍茶、檸檬茶中隨機選一杯並顯示\n- 使用原生 HTML、CSS、JavaScript，不接 API、不需要帳號\n- 如果目前專案是空的，建立一個可用瀏覽器直接打開的 index.html；若已有專案，先看現況再用最小改動完成，不要覆蓋無關檔案\n\n完成後告訴我怎麼打開預覽，以及你實際做了哪些功能。"
       },
       {
-        title:"把它改成你喜歡的樣子",
+        title:"告訴 AI 哪裡要改",
         time:"4 分鐘",
         lead:"你已經有第一個作品了。接下來不用重做，試著告訴 AI 你喜歡的配色、店名和飲料清單，看它怎麼把小作品變成你的版本。",
         outcome:"知道做 App 可以從一個小改動開始，邊看結果邊說「這裡改成我喜歡的樣子」。",
@@ -169,7 +191,7 @@
         prompt:"請接著修改目前的飲料抽選器，不要重做整個專案：\n\n- 把標題改成「今天想喝哪一杯？」\n- 換成奶油白背景和草莓粉主按鈕，文字保持清楚好讀\n- 飲料選項加入抹茶拿鐵和氣泡水\n- 手機畫面上的按鈕要容易點，文字不要擠在一起\n\n完成後列出改了哪些地方，並告訴我怎麼重新預覽。"
       },
       {
-        title:"再加一個真的有用的功能",
+        title:"讓 App 記得你喜歡的飲料",
         time:"5 分鐘",
         lead:"現在讓抽到的飲料可以收藏。這是從「會動的小作品」走到「有自己用途的 App」的一小步。",
         outcome:"會請 AI 一次新增一個功能，並說清楚資料要留下來的方式。",
@@ -181,7 +203,7 @@
         prompt:"請在目前的飲料抽選器加上「收藏這杯」功能，不要重寫其他部分。\n\n操作流程：抽出飲料後，使用者可以按收藏；收藏品項會顯示在收藏清單；重複收藏同一杯不要新增重複資料；重新整理頁面後收藏仍在。\n\n先用瀏覽器本機儲存，不要新增登入、後端或雲端服務。完成後請依序測試新增、重複收藏、重新整理和移除收藏。"
       },
       {
-        title:"有更大的想法，再拆出第一版",
+        title:"想做更大的 App？先做最重要的一件事",
         time:"6 分鐘",
         lead:"當你想做的不只是一個小工具，就先把點子講成「誰遇到什麼麻煩，第一版只要讓他完成哪件事」。",
         outcome:"把較大的 App 想法收斂成一條能交給 AI 開始做的使用流程。",
@@ -193,7 +215,7 @@
         prompt:"我想做一個讓家人一起管理採買清單的 App。請先不要寫程式，幫我把第一版收斂清楚。\n\n使用者：一起安排家中採買的家人\n目前困擾：紙上清單容易忘帶，也看不出哪些已經買好\n\n請整理成：主要使用者、目前麻煩、第一版的一條核心流程、3 至 5 個可驗收行為、暫時不做的功能。如果重要資訊不足，先問我最多 3 個問題。"
       },
       {
-        title:"讓 AI 在專案裡一段段開發",
+        title:"一次請 AI 做一小段",
         time:"7 分鐘",
         lead:"小作品之外，AI 要在正式專案裡改程式時，先讓它讀懂現況，再交一小段明確任務。每次改完都要看得到、跑得起來、驗得出來。",
         outcome:"知道怎麼把 AI coding agent 接進既有專案，保留原本架構並分段交付。",
@@ -205,7 +227,7 @@
         prompt:"請先檢查目前 repo 的 README、AGENTS.md 和現有架構，簡短回報你會沿用哪些技術和檔案。\n\n接著只實作家庭採買清單的第一段：顯示清單標題、輸入框、新增按鈕，以及沒有品項時的空狀態。沿用專案現有樣式，不要改動無關頁面。\n\n完成後列出改動檔案、我該如何手動驗收、你實際執行過的檢查，以及尚未驗證的部分。"
       },
       {
-        title:"試用看看，再把作品分享出去",
+        title:"自己試玩，再分享給別人",
         time:"6 分鐘",
         lead:"做完先自己操作一輪。修好手機上不好按的地方，再用 PR 和部署預覽讓別人試，讓真實回饋告訴你下一步。",
         outcome:"能用具體步驟驗收成果，並知道如何把可用版本交給別人。",
@@ -224,7 +246,7 @@
     function render() {
       list.innerHTML = lessons.map((lesson,index) => '<button class="lesson-button ' + (index===active?'active':'') + '" type="button" data-index="' + index + '" aria-current="' + (index===active?'step':'false') + '"><span class="no">' + String(index+1).padStart(2,'0') + '</span><b>' + lesson.title + '</b><small>' + lesson.time + '</small>' + (done.has(index)?'<span class="done-mark" aria-label="已完成">✓</span>':'') + '</button>').join('');
       const item=lessons[active];
-      panel.innerHTML='<div class="lesson-top"><span class="lesson-tag">任務 '+String(active+1).padStart(2,'0')+' / '+lessons.length+'</span><span class="lesson-time">'+item.time+'</span></div><h2>'+item.title+'</h2><p class="lead">'+item.lead+'</p><div class="outcome"><strong>學完你會</strong><span>'+item.outcome+'</span></div><div class="content-grid"><section class="content-card"><h3>為什麼要這樣做</h3><p>'+item.why+'</p></section><section class="content-card example"><h3>練習專案示例</h3><p>'+item.example+'</p></section><section class="content-card"><h3>這一步記得做</h3><ul>'+item.points.map(point=>'<li>'+point+'</li>').join('')+'</ul></section><section class="content-card warning"><h3>常見失誤</h3><p>'+item.warning+'</p></section></div><div class="callout"><strong>輪到你了</strong><p>'+item.task+'</p></div><section class="prompt-box"><div class="prompt-head"><strong>可以直接拿去練的提示詞</strong><button class="copy" id="copy-prompt" type="button">複製提示詞</button></div><pre id="prompt-text"></pre></section><div class="lesson-actions"><button class="mark-done '+(done.has(active)?'checked':'')+'" id="mark-done" type="button">'+(done.has(active)?'✓ 已完成 · 取消標記':'標記這一步完成')+'</button><button class="next" id="next-lesson" type="button">'+(active===lessons.length-1?'回到第一步':'下一步 →')+'</button></div>';
+      panel.innerHTML='<div class="lesson-top"><span class="lesson-tag">任務 '+String(active+1).padStart(2,'0')+' / '+lessons.length+'</span><span class="lesson-time">'+item.time+'</span></div><h2>'+item.title+'</h2><p class="lead">'+item.lead+'</p><div class="outcome"><strong>學完你會</strong><span>'+item.outcome+'</span></div><div class="content-grid"><section class="content-card"><h3>為什麼</h3><p>'+item.why+'</p></section><section class="content-card example"><h3>看一個例子</h3><p>'+item.example+'</p></section><section class="content-card"><h3>照著做</h3><ul>'+item.points.map(point=>'<li>'+point+'</li>').join('')+'</ul></section><section class="content-card warning"><h3>小提醒</h3><p>'+item.warning+'</p></section></div><div class="callout"><strong>輪到你了</strong><p>'+item.task+'</p></div><section class="prompt-box"><div class="prompt-head"><strong>把這段話交給 AI</strong><button class="copy" id="copy-prompt" type="button">複製提示詞</button></div><pre id="prompt-text"></pre></section><div class="lesson-actions"><button class="mark-done '+(done.has(active)?'checked':'')+'" id="mark-done" type="button">'+(done.has(active)?'✓ 已完成 · 取消標記':'標記這一步完成')+'</button><button class="next" id="next-lesson" type="button">'+(active===lessons.length-1?'回到第一步':'下一步 →')+'</button></div>';
       document.querySelector('#prompt-text').textContent=item.prompt;
       const count=done.size;
       document.querySelector('#progress-label').textContent=count+' / '+lessons.length+' 完成';
@@ -235,6 +257,7 @@
       document.querySelector('#copy-prompt').addEventListener('click',async event=>{const button=event.currentTarget;try{await navigator.clipboard.writeText(item.prompt);button.textContent='已複製 ✓'}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(document.querySelector('#prompt-text'));selection.removeAllRanges();selection.addRange(range);button.textContent='已選取，請複製'}setTimeout(()=>button.textContent='複製提示詞',1600)});
     }
     render();
+    document.querySelectorAll("[data-flow-lesson]").forEach(button=>button.addEventListener("click",()=>{active=Number(button.dataset.flowLesson);render();document.querySelector(".lesson").scrollIntoView({behavior:"smooth",block:"start"})}));
   </script>
 </body>
 </html>
