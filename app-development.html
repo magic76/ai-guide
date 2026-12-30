@@ -46,11 +46,47 @@ ol{padding-left:24px}
 li{margin-bottom:10px}
 @media(max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}body{padding-inline:14px}.flow a{font-size:15px}#cup{font-size:58px}.flow{margin-bottom:12px}}
 @media(max-width:350px){.flow a{font-size:14px}.flow{font-size:12px}}
+ 
+.map{margin:0 auto 22px;text-align:center;max-width:590px}
+.map a{display:flex;align-items:center;text-decoration:none;text-align:left;background:white;border:1px solid #dedbe9;padding:9px 14px;border-radius:16px;gap:12px;color:#282343;font-size:18px}
+.map>a{max-width:340px;margin:auto}
+.map a:before{content:attr(data-icon);font-size:24px}
+.map a[aria-current],.map a:hover{background:#ebe7ff;border-color:#6752d4}
+.arrow{display:block;color:#6554d9;line-height:21px}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fork a{flex-direction:column;gap:0;text-align:center;padding:8px 2px;font-size:16px}
+.fork a:last-child{background:#e4f5d9}
+#guide{border-top:5px solid #6554d9}
+#guide h2{margin-top:8px}
+#guide h3{font-size:17px;margin:20px 0 4px}
+#guide details{padding:12px}
+#guide summary{font-size:17px}
+#guide .row{margin-top:20px}
+#cases{margin-top:32px}
+#guide:focus{outline:none}
 </style>
+<body>
 <nav><a href="./">✳ AI Guide</a><a href="#cases">看三個例子 ↓</a></nav>
 <main>
-<h1>今天喝什麼？做個 App 幫你選</h1>
-<div class="flow"><a href="#idea"><b>1</b>說點子</a>→<a href="#make"><b>2</b>請 AI 做</a>→<a href="#play"><b>3</b>自己玩</a>→<a href="#change"><b>4</b>再改一點</a></div>
+<h1 id="top">怎麼跟 AI 一起做 App？</h1>
+<p>點圖上的任何一步，看你可以怎麼說、怎麼做。</p>
+<div class="map" aria-label="從點子到分享">
+<a href="#step1" data-icon="💡">1　說出你的點子</a>
+<span class="arrow">↓</span>
+<a href="#step2" data-icon="💬">2　跟 AI 討論先做什麼</a>
+<span class="arrow">↓</span>
+<a href="#step3" data-icon="🛠️">3　請 AI 動手做</a>
+<span class="arrow">↓</span>
+<a href="#step4" data-icon="📱">4　自己試，好用嗎？</a>
+<div class="fork"><span>↙ 還不順</span><span>好用 ↘</span>
+<a href="#step5" data-icon="🔧">5　告訴 AI 怎麼改<small>↶ 回到第 4 步再試</small></a>
+<a href="#step6" data-icon="🚀">6　分享給朋友<small>聽聽他怎麼說</small></a></div>
+</div>
+<section id="guide" tabindex="-1"></section>
+<h2 id="cases">換個點子，也能這樣做</h2>
+<p>打開一個例子，看每次多說一句話，作品會多出什麼。畫面是教學示意。</p>
+<div id="examples"></div>
+<details><summary>動手練習 · 改造飲料抽抽樂</summary>
 <div class="grid">
 <section id="play">
 <small>先玩一次 · 飲料抽抽樂</small>
@@ -82,10 +118,7 @@ li{margin-bottom:10px}
 <p id="hint" role="status"></p>
 <button id="try" class="primary">試抽我的選項 ↑</button>
 </section>
-<section id="make">
-<span class="tag">02 · 請 AI 做</span>
-<h2>把這句話帶到 AI 聊天室</h2>
-<p>上面選的改法也會一起帶過去。</p>
+<section id="make"><h2>帶著你的改法去問 AI</h2><p>上面選的改法也會一起帶過去。</p>
 <blockquote id="prompt"></blockquote>
 <div class="row"><button class="primary" id="copy">複製這句話</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">打開 ChatGPT ↗</a></div>
 <ol>
@@ -101,19 +134,35 @@ li{margin-bottom:10px}
 <div class="card">🧋 珍珠奶茶<strong class="go" style="display:block">抽一杯</strong></div>
 <p>再用拇指按一次。現在好按了嗎？</p></details>
 </section>
-<section>
-<span class="tag">03 · 自己玩　04 · 再改一點</span>
-<h2>按了沒反應，怎麼說？</h2>
-<p>告訴 AI 你按了哪裡、看到了什麼、希望發生什麼事。</p>
-<blockquote>我按了「抽一杯」，畫面還是空白的。請讓飲料名字出現在按鈕上方。</blockquote>
-<p>改好就再按一次。滿意了，把畫面拿給同學玩，先別教他怎麼按。看看他在哪裡停下來，再一起改。</p>
-<a href="#change">↶ 回去試另一個改法</a>
-</section>
-<h2 id="cases" style="margin-top:36px">大一點的 App 怎麼開始？</h2>
-<p>挑一個點子，按下一步看它怎麼長大。以下是練習用的示意畫面。</p>
-<div id="examples"></div>
-</main>
+</details><p><a href="#top">↑ 回流程圖</a></p></main>
 <script>
+const steps=[
+['說出你的點子','先想一件每天讓你覺得麻煩的事。拿背單字來說，你最想有人幫什麼忙？','打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> 或你常用的 AI 聊天室。把下面這句換成自己的想法，貼進對話框，按送出。','我背英文單字時，常常偷看到中文答案。我想做個小工具，讓我先猜再看答案。你覺得可以怎麼做？','AI 能說出你遇到的麻煩，還想到一個辦法，例如把答案藏在卡片背面。','還沒想好要做什麼？試著說「我想讓寫功課更輕鬆，請一次問我一個問題，陪我找點子。」'],
+['跟 AI 討論先做什麼','如果 AI 提了十個功能，先挑一個你今天就想試的。','留在同一個聊天室，請 AI 說說打開 App 後會看到什麼、按下去會怎樣。','我喜歡翻卡片的點子。先做 apple、dog、book 三張卡。先別寫程式，請用三句話說明我要怎麼玩。','先看到 apple → 點卡片才看到「蘋果」→ 按下一張看到 dog。你能想像自己怎麼玩，就可以開工了。','如果 AI 又加了登入、積分或排行榜，就說「先拿掉這些，只留翻卡和換下一張。」'],
+['請 AI 動手做','現在把剛才討論好的玩法，交給能做網頁的 AI。','在原本的對話接著說。換工具時，記得一起貼上剛才談好的玩法。','請做一個手機能玩的單字網頁。用 apple 蘋果、dog 狗、book 書。先只顯示英文，點卡片才顯示中文。按下一張時藏起答案，最後一張再按就回到第一張。請給我能直接打開的網頁檔。','看到預覽就點開。拿到網頁檔就下載，用瀏覽器打開，看看第一張是不是只有 apple。','只有一大段程式碼？請 AI「把程式放在一個 HTML 網頁檔，教我怎麼在手機打開」。如果工具不能提供檔案，可以在電腦把完整程式貼到純文字編輯器，存成 cards.html，再用瀏覽器開啟。'],
+['自己試，好用嗎？','先猜按下去會怎樣，再真的按一次。','打開作品，先別點。看到 apple 後，點一下卡片，再按「下一張」。','請把這個玩法整理成三個小問題，讓我可以自己檢查。每題都告訴我應該看到什麼。','一開始只有 apple 嗎？點了才看到蘋果嗎？換到 dog 時，「狗」有藏起來嗎？','只要有一項不對，就記下剛才按了什麼、看到了什麼。能截圖的話，先遮住姓名等私人資料。'],
+['告訴 AI 怎麼改','把「怪怪的」換成三件事。你按了哪裡？發生什麼事？你想看到什麼？','回到原本的聊天室，附上畫面或描述。一次先改一個地方。','我翻開 apple 後按「下一張」，dog 和「狗」一起出現了。我想先猜，請把中文藏起來，點卡片才顯示。其他玩法留著，改好請給我新版。','打開新版，照剛才的順序再按一次。這次看到 dog 時，應該還看不到中文。','還是一樣？先確認打開的是新檔，再把剛才的操作順序和結果貼給 AI。'],
+['分享給朋友','讓朋友自己玩一次，看看他在哪裡停下來。','先把手機拿給朋友，請他找出 dog 的中文。想讓他回家也能玩，可以傳網頁檔給他，或用工具提供的作品分享連結。','我想讓朋友只看到單字卡，請依照我用的工具，教我怎麼分享作品。先問我用哪個工具。','請朋友在自己的裝置打開，確認看得到卡片、翻得到答案，也看不到你的私人對話。','連結只有你能開？請 AI 教你檢查分享設定。朋友不知道要點哪裡？回第 5 步，加一句「點卡片看答案」。']
+]
+function guide(){
+ const match=location.hash.match(/^#step([1-6])$/)
+ const n=match?Number(match[1]):1
+ const [title,intro,action,words,check,help]=steps[n-1]
+ const panel=document.getElementById('guide')
+ document.querySelectorAll('.map a').forEach((a,i)=>{if(i===n-1)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})
+ panel.innerHTML='<small>單字卡範例 · 第 '+n+' 步</small><h2>'+title+'</h2><p>'+intro+'</p><p>'+action+'</p><h3>可以這樣跟 AI 說</h3><blockquote>'+words+'</blockquote><button>複製這句話</button><h3>怎麼知道做好了？</h3><p>'+check+'</p><details><summary>卡住了怎麼辦？</summary><p>'+help+'</p></details><div class="row"><a href="#top">↑ 回流程圖</a>'+(
+ n===4?'<a class="go" href="#step5">還要改</a><a class="go" href="#step6">可以分享了</a>':
+ n>=5?'<a class="go" href="#step'+(n-1)+'">'+(n===5?'↶ 再試一次':'依朋友的意見修改')+'</a>':'<a class="go" href="#step'+(n+1)+'">下一步 →</a>')+'</div>'
+ panel.querySelector('button').onclick=async function(){
+ try{await navigator.clipboard.writeText(words);this.textContent='已複製 ✓'}
+ catch{getSelection().selectAllChildren(panel.querySelector('blockquote'));this.textContent='已選取，請手動複製'}
+ }
+ if(match){panel.focus({preventScroll:true});panel.scrollIntoView()}
+}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#step'))guide()})
+document.querySelectorAll('.map a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)guide()})
+guide()
+
 const el=id=>document.getElementById(id)
 const choices=[...document.querySelectorAll('.choices button')]
 const on=i=>choices[i].getAttribute('aria-pressed')==='true'
