@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="一門給產品創作者的實作短課：從想法拆解、AI 協作開發，到驗收與部署一個小型 App。">
+  <title>用 AI 開發 App — AI Guide</title>
+  <style>
+    :root{--ink:#191a1c;--muted:#6c6e72;--paper:#f6f5f1;--white:#fff;--line:#e3e1db;--purple:#6554d9;--purple-dark:#5141c6;--lime:#d8f06a;--lav:#f0edff;--radius:22px;--shadow:0 16px 44px #27251d12}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.shell{max-width:1100px;margin:0 auto;padding:0 26px}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:760;letter-spacing:-.04em}.brand-mark{width:29px;height:29px;border-radius:10px;background:var(--purple);display:grid;place-items:center;color:white;font-size:14px}.nav-back{color:#65666a;font-size:13px;font-weight:620}.nav-back:hover{color:var(--purple)}
+    .hero{padding:50px 0 34px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}.eyebrow{color:var(--purple);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(38px,5.4vw,62px);line-height:1.06;letter-spacing:-.065em;margin:12px 0 15px}.hero p{max-width:670px;color:var(--muted);margin:0;font-size:16px}.time-card{background:#e9e6dc;border-radius:17px;padding:15px 18px;min-width:150px}.time-card strong{display:block;font-size:21px;letter-spacing:-.04em}.time-card span{color:#74757a;font-size:11px}
+    .promise{display:flex;gap:10px;align-items:flex-start;background:#e9f0d7;border-radius:16px;padding:14px 17px;font-size:13px;color:#424a30;margin:4px 0 27px}.promise b{white-space:nowrap}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;padding-bottom:70px}.outline,.lesson{background:white;border:1px solid var(--line);border-radius:var(--radius)}.outline{padding:17px;position:sticky;top:16px}.outline-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.outline-head strong{font-size:13px}.progress-label{font-size:10px;color:#85868a}.progress{height:5px;background:#ecebf0;border-radius:9px;overflow:hidden;margin:0 0 16px}.progress i{display:block;height:100%;background:var(--purple);width:0;transition:width .2s}.lesson-list{display:grid;gap:5px}.lesson-button{width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:11px 10px;display:grid;grid-template-columns:29px 1fr auto;gap:9px;align-items:center;color:#38393d}.lesson-button:hover{background:#f7f6fa}.lesson-button.active{background:var(--lav);color:#3d3480}.lesson-button .no{font-size:10px;color:#8a8b90}.lesson-button.active .no{color:var(--purple);font-weight:700}.lesson-button b{font-size:12px;font-weight:690;line-height:1.35}.lesson-button small{font-size:10px;color:#929398}.done-mark{font-size:12px;color:#648a24}
+    .lesson{padding:29px clamp(21px,4vw,43px) 30px;min-height:600px}.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:14px}.lesson-tag{border-radius:999px;background:var(--lav);color:var(--purple);font-size:11px;font-weight:700;padding:6px 10px}.lesson-time{color:#85868a;font-size:11px}.lesson h2{font-size:clamp(28px,4vw,39px);line-height:1.13;letter-spacing:-.055em;margin:19px 0 8px}.lead{font-size:15px;color:#696a6e;margin:0 0 24px}.outcome{border-left:3px solid var(--purple);background:#faf9fd;padding:13px 16px;border-radius:0 12px 12px 0;margin:19px 0 24px}.outcome strong{font-size:11px;color:var(--purple);display:block;margin-bottom:3px}.outcome span{font-size:13px;color:#45454b}
+    .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.content-card{border:1px solid var(--line);border-radius:15px;padding:15px 16px}.content-card h3{font-size:13px;margin:0 0 8px}.content-card p,.content-card li{font-size:12px;color:#68696d}.content-card p{margin:0}.content-card ul{padding-left:17px;margin:0;display:grid;gap:4px}.example{background:#f3f1ff;border-color:#e6e1ff}.example h3{color:var(--purple)}.example p{color:#423b6e;white-space:pre-line}.warning{background:#fff4eb;border-color:#ffe7d5}.warning h3{color:#b05b25}.callout{margin:18px 0 0;padding:15px 16px;background:#f5f5f2;border-radius:14px}.callout strong{display:block;font-size:12px;margin-bottom:4px}.callout p{font-size:12px;color:#68696d;margin:0}
+    .prompt-box{margin-top:23px;background:#202024;color:#f7f6fa;border-radius:16px;padding:17px}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.prompt-head strong{font-size:12px}.copy{border:0;border-radius:9px;background:#7565e5;color:white;padding:8px 11px;font-size:11px;font-weight:700}.copy:hover{background:#8b7ced}.prompt-box pre{white-space:pre-wrap;margin:0;color:#dedbed;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.lesson-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.mark-done{border:1px solid #d8d7df;border-radius:999px;background:white;padding:10px 14px;font-size:12px;font-weight:680}.mark-done:hover{border-color:var(--purple);color:var(--purple)}.mark-done.checked{background:#edf4de;border-color:#edf4de;color:#536b2c}.next{border:0;border-radius:999px;background:var(--purple);color:white;padding:11px 15px;font-size:12px;font-weight:690}.next:hover{background:var(--purple-dark)}.footer{border-top:1px solid var(--line);padding:22px 0 34px;color:#828388;font-size:11px;display:flex;justify-content:space-between;gap:14px}
+    :focus-visible{outline:3px solid #a79df5;outline-offset:3px}
+    @media(max-width:760px){.shell{padding:0 17px}.nav{height:64px}.hero{display:block;padding:38px 0 25px}.hero p{font-size:14px}.time-card{display:inline-block;margin-top:18px;min-width:unset;padding:9px 13px}.time-card strong{font-size:16px}.time-card span{font-size:10px}.promise{font-size:12px}.layout{grid-template-columns:1fr;gap:12px}.outline{position:static;padding:13px}.lesson-list{display:flex;overflow-x:auto;gap:7px;padding-bottom:3px}.lesson-button{flex:0 0 125px;grid-template-columns:22px 1fr;gap:5px;padding:9px}.lesson-button small{display:none}.lesson-button b{font-size:11px}.lesson{padding:22px 18px;min-height:0}.content-grid{grid-template-columns:1fr}.footer{flex-direction:column}.lesson-actions{align-items:stretch}.mark-done,.next{padding:10px}.lesson-actions span{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="shell"><nav class="nav" aria-label="主導覽"><a class="brand" href="./"><span class="brand-mark">✳</span>AI Guide</a><a class="nav-back" href="./">← 回到首頁</a></nav></header>
+  <main class="shell">
+    <section class="hero"><div><div class="eyebrow">AI Guide · 動手做系列</div><h1>用 AI 開發 App，<br>從第一個可用版本開始。</h1><p>不必先學會所有程式語言。你要學的是怎麼把想法拆成 AI 能完成的小任務、檢查成果，再一步步做成真的產品。</p></div><div class="time-card"><strong>6 個小任務</strong><span>約 35 分鐘 · 可分次完成</span></div></section>
+    <div class="promise"><b>這堂課的成果</b><span>用「家庭採買清單」當練習專案，做出一份可以交給程式開發 AI 的規格，並學會從開工到部署的協作流程。</span></div>
+    <div class="layout">
+      <aside class="outline" aria-label="課程目錄"><div class="outline-head"><strong>課程進度</strong><span class="progress-label" id="progress-label">0 / 6 完成</span></div><div class="progress" aria-hidden="true"><i id="progress-bar"></i></div><div class="lesson-list" id="lesson-list"></div></aside>
+      <article class="lesson" aria-live="polite" id="lesson-panel"></article>
+    </div>
+  </main>
+  <footer class="shell"><div class="footer"><span>AI Guide · 把方法學會，工具換了也能繼續做。</span><a href="./">返回 AI Guide 首頁 ↗</a></div></footer>
+  <script>
+    const lessons = [
+      {
+        title:"先選對一件小事",
+        time:"4 分鐘",
+        lead:"一個好 App 起點，不是「我想做很厲害的產品」，而是某個人現在反覆遇到、值得改善的小麻煩。",
+        outcome:"說清楚誰遇到什麼問題，以及做完後哪件事會變容易。",
+        why:"如果目標只有「做一個採買 App」，AI 只能猜功能。先固定使用者和情境，後面的功能取捨才有依據。",
+        example:"給誰：一起安排家中採買的家人\n麻煩：紙上清單容易忘帶，也不知道哪些已買\n改善：家人用手機就能查看和更新同一張清單",
+        points:["先寫出一位主要使用者","描述他現在怎麼做、卡在哪裡","用一句話說明 App 帶來的改變"],
+        warning:"先別列十個功能。先確認這件事真的值得做；功能可以之後再選。",
+        task:"用一句話寫下你想改善的麻煩：誰、在哪個情境、現在卡在哪裡？",
+        prompt:"我有一個 App 想法，請先幫我把問題說清楚。\n\n想法：讓家人一起管理採買清單\n主要使用者：一起安排家中採買的家人\n現在的麻煩：紙上清單容易忘帶，也看不出哪些已經買好\n\n請整理成：主要使用者、使用情境、目前問題、理想改變。若關鍵資訊不足，先問我最多 3 個問題。先不要列功能，也不要寫程式。"
+      },
+      {
+        title:"切出第一版範圍",
+        time:"6 分鐘",
+        lead:"第一版要驗證一個核心流程，不必先裝進登入、分享、通知、推薦和所有你想得到的功能。",
+        outcome:"把需求分成「現在必須」和「之後再做」，並為第一版寫下完成條件。",
+        why:"範圍太大時，AI 容易一次改很多地方，錯誤難定位，也很難知道使用者到底需不需要這些功能。",
+        example:"第一版必須：新增品項、勾選已買、刪除品項、重新整理後資料還在\n之後再做：多人同步、帳號、推播、依食譜推薦採買項目",
+        points:["最多挑一條最重要的使用流程","用看得見的行為寫需求","把暫不做的內容明確列出"],
+        warning:"「看起來完整」不是第一版目標。先讓一個人把一件事順利做完。",
+        task:"從你的想法挑 3–5 個第一版必須具備的行為，另外列出至少 2 個暫不做的功能。",
+        prompt:"請協助我為「家庭採買清單」定義第一版範圍。\n\n使用者要完成：記下想買的東西，買到後標記完成，清單能保留下來。\n\n請輸出：\n1. 第一版必須包含的 3–5 個行為\n2. 明確排除、留給未來版本的功能\n3. 每項必須行為的可驗收完成條件\n\n請避免順手加入帳號、多人同步或推播。"
+      },
+      {
+        title:"把畫面和行為講完整",
+        time:"6 分鐘",
+        lead:"只描述畫面長什麼樣還不夠。要一起說明使用者按下去會發生什麼、沒有資料時看到什麼、資料要怎麼留下來。",
+        outcome:"做出能讓 AI 開發代理照著完成的簡單規格。",
+        why:"很多「做完卻不好用」的結果，不是程式寫錯，而是空畫面、錯誤處理、重新整理後的狀態一開始沒有講。",
+        example:"畫面：清單標題、輸入框、新增按鈕、未完成與已完成品項\n行為：新增後出現在未完成區；勾選後移到已完成區\n保存：重新整理頁面後品項和狀態仍在",
+        points:["列出主要畫面和每個畫面狀態","把點擊、輸入、刪除後的結果說清楚","先決定資料要保存在哪裡"],
+        warning:"第一版可以先存在同一台裝置。若需要家人跨裝置同步，就會牽涉帳號、後端和權限，應當成另一個明確階段。",
+        task:"替你的 App 寫出一條從打開到完成任務的操作流程，並補上空資料時的畫面。",
+        prompt:"請把「家庭採買清單」整理成一份第一版產品規格，供開發代理實作。\n\n範圍：單一使用者、同一裝置保存。可以新增品項、勾選已買、刪除；重新整理後資料仍在。\n\n請列出：主要畫面、每個畫面狀態、使用者操作與預期結果、資料欄位、空清單狀態，以及 5 條驗收條件。不要加入登入或雲端同步。"
+      },
+      {
+        title:"讓 AI 一小段一小段開發",
+        time:"7 分鐘",
+        lead:"把規格交給開發代理時，先讓它讀懂現有專案，再一次完成一條垂直流程。每次修改都要能看、能跑、能檢查。",
+        outcome:"知道怎麼讓 AI 安全地從 repo 現況開始，而不是直接重寫整個專案。",
+        why:"一次要求「把整個 App 做完」會讓變更太大。分成建立畫面、完成新增、保存資料等小步驟，出了問題更容易找出原因。",
+        example:"第一小步：只做清單畫面和空狀態\n第二小步：新增與刪除品項\n第三小步：勾選完成、保存資料\n每一步都先看差異，再跑對應驗收。",
+        points:["先讀 README、AGENTS.md 和既有程式結構","第一個任務只做一段完整、可驗收的流程","要求列出改了哪些檔案和如何驗證"],
+        warning:"不要把 API key、密碼或真實個資放進提示詞或程式碼。AI 要連外部服務時，先確認資料流和祕密管理方式。",
+        task:"把你的第一個開發任務縮成一個小切片，讓它能在一次 PR 內清楚驗收。",
+        prompt:"請先檢查目前 repo 的 README、AGENTS.md 和現有架構，回報你會沿用哪些技術與檔案。先不要修改。\n\n接著只實作「家庭採買清單」第一小步：建立清單畫面、輸入區，以及沒有品項時的空狀態。使用現有技術與樣式慣例，不要重寫不相關頁面。\n\n完成後請列出改動檔案、操作方式、驗收結果和未完成項目；不要宣稱未實際執行的驗證已通過。"
+      },
+      {
+        title:"驗收功能，也驗收手機體驗",
+        time:"6 分鐘",
+        lead:"AI 說「已完成」不代表功能真的符合需求。用你之前寫的完成條件逐項操作，並把具體錯誤回報給 AI。",
+        outcome:"用可重現的步驟驗證行為、狀態保存和手機畫面。",
+        why:"只看程式碼或桌面截圖，可能漏掉點不到的按鈕、溢出的文字、刷新後消失的資料，或完成狀態顯示錯誤。",
+        example:"驗收案例：輸入「牛奶」→ 新增 → 重新整理 → 牛奶仍在 → 勾選 → 顯示已買 → 刪除 → 清單移除。",
+        points:["從空狀態開始走一次主要流程","重新整理、重複操作和檢查錯誤狀態","在手機寬度實際點按，不只縮小桌面視窗"],
+        warning:"回報要包含預期、實際結果和重現步驟。不要只說「壞掉了」或要求 AI 隱藏失敗。",
+        task:"替你的 App 寫 3 條驗收案例，每條包含操作步驟和預期結果。",
+        prompt:"請依照以下驗收條件檢查這次變更，先實際執行專案中可用的檢查，不要跳過既有測試。\n\n1. 新增品項後，它出現在未完成清單。\n2. 重新整理後，品項和完成狀態仍保留。\n3. 勾選品項後能看出已完成；刪除後不再顯示。\n4. 手機寬度下輸入框和操作按鈕可正常使用，沒有水平溢出。\n\n請回報每項的預期、實際結果與證據。若失敗，指出重現步驟和根因，再修復後重新驗證。不要移除測試或把失敗項目標成通過。"
+      },
+      {
+        title:"用 PR 和部署完成交付",
+        time:"6 分鐘",
+        lead:"一個可用的 App 不只要在 AI 的回覆裡看起來完成。要把修改放進 repo、看過差異、通過必要檢查，再讓別人能預覽和使用。",
+        outcome:"完成一次可追蹤、可檢查、出問題能退回的交付。",
+        why:"分支和 PR 留下清楚的改動紀錄。預覽網址讓你在合併前檢查實際畫面；部署後再用真實回饋決定下一步。",
+        example:"交付清單：PR 有目的和截圖／預覽；CI 對應最新提交；手動驗收核心流程；合併後確認正式網址；出問題能找到上一個可用版本。",
+        points:["檢查 diff，確認 AI 沒改到不相關內容","確認 CI 是最新提交的結果","先部署小版本，再根據回饋排下一個任務"],
+        warning:"涉及刪除資料、正式環境寫入、金流或權限的操作，要先理解影響並採用可回復做法。",
+        task:"替你的第一版寫一份交付清單，至少包含 PR、CI、預覽和正式網址驗收。",
+        prompt:"請為這個 App 變更準備交付摘要：\n\n- 這次完成了什麼，以及明確沒有做什麼\n- 主要改動檔案和使用者可見變化\n- 實際執行的驗證、結果與未驗證項目\n- PR 預覽或部署網址（若存在）\n- 可能的回歸風險和回復方式\n\n請只根據實際狀態填寫，不要猜測 CI 或部署結果。"
+      }
+    ];
+    const list = document.querySelector('#lesson-list');
+    const panel = document.querySelector('#lesson-panel');
+    const done = new Set(JSON.parse(localStorage.getItem('ai-guide-app-course-done') || '[]'));
+    let active = 0;
+    function render() {
+      list.innerHTML = lessons.map((lesson,index) => '<button class="lesson-button ' + (index===active?'active':'') + '" type="button" data-index="' + index + '" aria-current="' + (index===active?'step':'false') + '"><span class="no">' + String(index+1).padStart(2,'0') + '</span><b>' + lesson.title + '</b><small>' + lesson.time + '</small>' + (done.has(index)?'<span class="done-mark" aria-label="已完成">✓</span>':'') + '</button>').join('');
+      const item=lessons[active];
+      panel.innerHTML='<div class="lesson-top"><span class="lesson-tag">任務 '+String(active+1).padStart(2,'0')+' / '+lessons.length+'</span><span class="lesson-time">'+item.time+'</span></div><h2>'+item.title+'</h2><p class="lead">'+item.lead+'</p><div class="outcome"><strong>學完你會</strong><span>'+item.outcome+'</span></div><div class="content-grid"><section class="content-card"><h3>為什麼要這樣做</h3><p>'+item.why+'</p></section><section class="content-card example"><h3>練習專案示例</h3><p>'+item.example+'</p></section><section class="content-card"><h3>這一步記得做</h3><ul>'+item.points.map(point=>'<li>'+point+'</li>').join('')+'</ul></section><section class="content-card warning"><h3>常見失誤</h3><p>'+item.warning+'</p></section></div><div class="callout"><strong>輪到你了</strong><p>'+item.task+'</p></div><section class="prompt-box"><div class="prompt-head"><strong>可以直接拿去練的提示詞</strong><button class="copy" id="copy-prompt" type="button">複製提示詞</button></div><pre id="prompt-text"></pre></section><div class="lesson-actions"><button class="mark-done '+(done.has(active)?'checked':'')+'" id="mark-done" type="button">'+(done.has(active)?'✓ 已完成 · 取消標記':'標記這一步完成')+'</button><button class="next" id="next-lesson" type="button">'+(active===lessons.length-1?'回到第一步':'下一步 →')+'</button></div>';
+      document.querySelector('#prompt-text').textContent=item.prompt;
+      const count=done.size;
+      document.querySelector('#progress-label').textContent=count+' / '+lessons.length+' 完成';
+      document.querySelector('#progress-bar').style.width=(count/lessons.length*100)+'%';
+      list.querySelectorAll('[data-index]').forEach(button=>button.addEventListener('click',()=>{active=Number(button.dataset.index);render()}));
+      document.querySelector('#mark-done').addEventListener('click',()=>{if(done.has(active)){done.delete(active)}else{done.add(active)}localStorage.setItem('ai-guide-app-course-done',JSON.stringify([...done]));render()});
+      document.querySelector('#next-lesson').addEventListener('click',()=>{active=(active+1)%lessons.length;render();document.querySelector('.lesson').scrollIntoView({behavior:'smooth',block:'start'})});
+      document.querySelector('#copy-prompt').addEventListener('click',async event=>{const button=event.currentTarget;try{await navigator.clipboard.writeText(item.prompt);button.textContent='已複製 ✓'}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(document.querySelector('#prompt-text'));selection.removeAllRanges();selection.addRange(range);button.textContent='已選取，請複製'}setTimeout(()=>button.textContent='複製提示詞',1600)});
+    }
+    render();
+  </script>
+</body>
+</html>
