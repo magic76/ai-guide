@@ -119,17 +119,14 @@
         </div>
 
         <div class="p-4 rounded-xl bg-amber-50 border border-amber-200/80 text-xs sm:text-sm text-amber-900 leading-relaxed">
-          <strong>新手安心提示：</strong>Muse AI 是在終端機（黑底白字的視窗）裡運作的。macOS 請按 <kbd class="px-1.5 py-0.5 bg-white rounded border border-amber-300 text-xs">⌘ + 空白鍵</kbd> 搜尋「終端機」；Windows 請打開「終端機 / PowerShell」。你完全不需要背指令，照下面複製貼上就好。
+          <strong>新手安心提示：</strong>你不用先學指令，也不用先看懂程式碼。先把想做的事告訴 Muse AI，看它做出的畫面，再用白話說你想怎麼調整。
         </div>
 
         <div class="space-y-3">
-          <p class="text-sm font-bold text-slate-800">步驟 A：開一個乾淨資料夾</p>
-          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 code-block text-xs sm:text-sm overflow-x-auto">
-            <button type="button" data-copy="mkdir my-calendar && cd my-calendar" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-sans font-semibold text-white">複製</button>
-            <pre>mkdir my-calendar &amp;&amp; cd my-calendar</pre>
-          </div>
+          <p class="text-sm font-bold text-slate-800">步驟 A：準備專案資料夾</p>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">在電腦新增一個資料夾，命名為 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800">my-calendar</code>，然後在 Muse AI 裡選擇這個資料夾作為專案。之後做出的網頁就會放在這裡。</p>
 
-          <p class="text-sm font-bold text-slate-800 pt-2">步驟 B：啟動 Muse AI，把下面這段話整句貼給它</p>
+          <p class="text-sm font-bold text-slate-800 pt-2">步驟 B：在 Muse AI 裡貼上這段話</p>
           <div class="relative bg-indigo-950 text-indigo-100 rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
             <button type="button" data-copy="幫我在這個資料夾建立一個單頁的個人化日曆網頁 index.html。需要能切換月份、清楚標出今天、點日期可以寫下備忘並存在瀏覽器裡。版面要乾淨現代，手機打開也好看。" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">複製指令</button>
             <p class="pr-20">「幫我在這個資料夾建立一個單頁的個人化日曆網頁 index.html。需要能切換月份、清楚標出今天、點日期可以寫下備忘並存在瀏覽器裡。版面要乾淨現代，手機打開也好看。」</p>
@@ -241,7 +238,7 @@
           </li>
           <li class="flex gap-3">
             <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-            <div><strong>連上 Cloudflare Pages</strong>：登入 Cloudflare → 左側選 <strong>Workers &amp; Pages</strong> → <strong>Create</strong> → <strong>Pages</strong> → <strong>Connect to Git</strong> → 選 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">my-calendar</code>，建置指令留空、輸出目錄填 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">.</code>，直接按部署。</div>
+            <div><strong>授權 Cloudflare 連接 GitHub</strong>：按 <strong>Connect to Git</strong>，授權 Cloudflare 存取你剛建立的 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">my-calendar</code> 儲存庫。選好後，Cloudflare 會自動建立 Pages 專案並部署；建置指令留空、輸出目錄填 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">.</code>。</div>
           </li>
           <li class="flex gap-3">
             <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
