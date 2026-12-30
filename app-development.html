@@ -1,263 +1,192 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="一門給產品創作者的實作短課：從想法拆解、AI 協作開發，到驗收與部署一個小型 App。">
-  <title>用 AI 開發 App — AI Guide</title>
-  <style>
-    :root{--ink:#191a1c;--muted:#6c6e72;--paper:#f6f5f1;--white:#fff;--line:#e3e1db;--purple:#6554d9;--purple-dark:#5141c6;--lime:#d8f06a;--lav:#f0edff;--radius:22px;--shadow:0 16px 44px #27251d12}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.shell{max-width:1100px;margin:0 auto;padding:0 26px}
-    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:760;letter-spacing:-.04em}.brand-mark{width:29px;height:29px;border-radius:10px;background:var(--purple);display:grid;place-items:center;color:white;font-size:14px}.nav-back{color:#65666a;font-size:13px;font-weight:620}.nav-back:hover{color:var(--purple)}
-    .hero{padding:50px 0 34px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}.eyebrow{color:var(--purple);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(38px,5.4vw,62px);line-height:1.06;letter-spacing:-.065em;margin:12px 0 15px}.hero p{max-width:670px;color:var(--muted);margin:0;font-size:16px}.time-card{background:#e9e6dc;border-radius:17px;padding:15px 18px;min-width:150px}.time-card strong{display:block;font-size:21px;letter-spacing:-.04em}.time-card span{color:#74757a;font-size:11px}
-    .promise{display:flex;gap:10px;align-items:flex-start;background:#e9f0d7;border-radius:16px;padding:14px 17px;font-size:13px;color:#424a30;margin:4px 0 27px}.promise b{white-space:nowrap}
-    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;padding-bottom:70px}.outline,.lesson{background:white;border:1px solid var(--line);border-radius:var(--radius)}.outline{padding:17px;position:sticky;top:16px}.outline-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.outline-head strong{font-size:13px}.progress-label{font-size:10px;color:#85868a}.progress{height:5px;background:#ecebf0;border-radius:9px;overflow:hidden;margin:0 0 16px}.progress i{display:block;height:100%;background:var(--purple);width:0;transition:width .2s}.lesson-list{display:grid;gap:5px}.lesson-button{width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:11px 10px;display:grid;grid-template-columns:29px 1fr auto;gap:9px;align-items:center;color:#38393d}.lesson-button:hover{background:#f7f6fa}.lesson-button.active{background:var(--lav);color:#3d3480}.lesson-button .no{font-size:10px;color:#8a8b90}.lesson-button.active .no{color:var(--purple);font-weight:700}.lesson-button b{font-size:12px;font-weight:690;line-height:1.35}.lesson-button small{font-size:10px;color:#929398}.done-mark{font-size:12px;color:#648a24}
-    .lesson{padding:29px clamp(21px,4vw,43px) 30px;min-height:600px}.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:14px}.lesson-tag{border-radius:999px;background:var(--lav);color:var(--purple);font-size:11px;font-weight:700;padding:6px 10px}.lesson-time{color:#85868a;font-size:11px}.lesson h2{font-size:clamp(28px,4vw,39px);line-height:1.13;letter-spacing:-.055em;margin:19px 0 8px}.lead{font-size:15px;color:#696a6e;margin:0 0 24px}.outcome{border-left:3px solid var(--purple);background:#faf9fd;padding:13px 16px;border-radius:0 12px 12px 0;margin:19px 0 24px}.outcome strong{font-size:11px;color:var(--purple);display:block;margin-bottom:3px}.outcome span{font-size:13px;color:#45454b}
-    .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.content-card{border:1px solid var(--line);border-radius:15px;padding:15px 16px}.content-card h3{font-size:13px;margin:0 0 8px}.content-card p,.content-card li{font-size:12px;color:#68696d}.content-card p{margin:0}.content-card ul{padding-left:17px;margin:0;display:grid;gap:4px}.example{background:#f3f1ff;border-color:#e6e1ff}.example h3{color:var(--purple)}.example p{color:#423b6e;white-space:pre-line}.warning{background:#fff4eb;border-color:#ffe7d5}.warning h3{color:#b05b25}.callout{margin:18px 0 0;padding:15px 16px;background:#f5f5f2;border-radius:14px}.callout strong{display:block;font-size:12px;margin-bottom:4px}.callout p{font-size:12px;color:#68696d;margin:0}
-    .prompt-box{margin-top:23px;background:#202024;color:#f7f6fa;border-radius:16px;padding:17px}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.prompt-head strong{font-size:12px}.copy{border:0;border-radius:9px;background:#7565e5;color:white;padding:8px 11px;font-size:11px;font-weight:700}.copy:hover{background:#8b7ced}.prompt-box pre{white-space:pre-wrap;margin:0;color:#dedbed;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.lesson-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.mark-done{border:1px solid #d8d7df;border-radius:999px;background:white;padding:10px 14px;font-size:12px;font-weight:680}.mark-done:hover{border-color:var(--purple);color:var(--purple)}.mark-done.checked{background:#edf4de;border-color:#edf4de;color:#536b2c}.next{border:0;border-radius:999px;background:var(--purple);color:white;padding:11px 15px;font-size:12px;font-weight:690}.next:hover{background:var(--purple-dark)}.footer{border-top:1px solid var(--line);padding:22px 0 34px;color:#828388;font-size:11px;display:flex;justify-content:space-between;gap:14px}
-    :focus-visible{outline:3px solid #a79df5;outline-offset:3px}
-    @media(max-width:760px){.shell{padding:0 17px}.nav{height:64px}.hero{display:block;padding:38px 0 25px}.hero p{font-size:14px}.time-card{display:inline-block;margin-top:18px;min-width:unset;padding:9px 13px}.time-card strong{font-size:16px}.time-card span{font-size:10px}.promise{font-size:12px}.layout{grid-template-columns:1fr;gap:12px}.outline{position:static;padding:13px}.lesson-list{display:flex;overflow-x:auto;gap:7px;padding-bottom:3px}.lesson-button{flex:0 0 125px;grid-template-columns:22px 1fr;gap:5px;padding:9px}.lesson-button small{display:none}.lesson-button b{font-size:11px}.lesson{padding:22px 18px;min-height:0}.content-grid{grid-template-columns:1fr}.footer{flex-direction:column}.lesson-actions{align-items:stretch}.mark-done,.next{padding:10px}.lesson-actions span{display:none}}
-    .nav-actions{display:flex;align-items:center;gap:19px}.nav-case{font-size:12px;font-weight:700;color:var(--purple)}.cases{padding:45px 0 72px;border-top:1px solid var(--line)}.cases-head{display:grid;grid-template-columns:1fr minmax(200px,360px);align-items:end;gap:25px;margin:0 0 20px}.cases .eyebrow{font-size:11px}.cases h2{font-size:clamp(29px,4vw,42px);line-height:1.12;letter-spacing:-.055em;margin:7px 0 0}.cases-intro{margin:0;color:var(--muted);font-size:13px}.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.case-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px;display:flex;flex-direction:column}.case-index{font-size:10px;color:#8a8b90;font-weight:700;letter-spacing:.08em}.case-card h3{font-size:22px;letter-spacing:-.045em;margin:8px 0 4px}.case-kind{font-size:11px;color:var(--purple);font-weight:700}.case-problem{font-size:12px;color:#68696d;margin:14px 0 13px}.case-block{border-top:1px solid #eeede8;padding-top:11px;margin-top:11px}.case-block b{font-size:11px}.case-block p{margin:5px 0 0;color:#68696d;font-size:11px}.case-block ol{margin:6px 0 0;padding-left:17px;color:#68696d;font-size:11px;display:grid;gap:4px}.case-check{margin-top:auto;background:#f4f2ff;border-radius:12px;padding:11px 12px;color:#4b437a;font-size:11px}.case-check b{display:block;margin-bottom:3px}.assumption{margin-top:11px;padding:9px 10px;border-radius:10px;background:#fff4eb;color:#88512e;font-size:10px}
-    @media(max-width:520px){.shell{padding:0 14px}.nav{height:60px}.nav-actions{gap:11px}.nav-case,.nav-back{font-size:10px}.hero{padding-top:31px}.hero h1{font-size:clamp(34px,9.5vw,43px)}.hero p{line-height:1.65}.promise{display:grid;gap:2px;padding:12px 13px}.layout{padding-bottom:45px}.outline{width:100%;max-width:none;margin:0;padding:11px;border-radius:17px}.outline-head{margin-bottom:10px}.lesson-list{scroll-snap-type:x proximity;overscroll-behavior-x:contain}.lesson-button{scroll-snap-align:start;flex:0 0 112px;min-height:58px;padding:9px 8px;grid-template-columns:23px 1fr;gap:6px}.lesson{border-radius:18px;padding:19px 15px}.lesson h2{font-size:29px;margin-top:15px}.lead{font-size:13px;margin-bottom:18px}.outcome{padding:11px 12px;margin:15px 0 19px}.content-grid{gap:8px;margin:13px 0}.content-card{padding:12px;border-radius:13px}.callout{padding:12px}.prompt-box{padding:13px;margin-top:17px}.prompt-head{align-items:flex-start}.prompt-head strong{padding-top:8px}.copy{min-height:42px;white-space:nowrap}.prompt-box pre{font-size:10px;overflow-wrap:anywhere}.lesson-actions{flex-direction:column-reverse;gap:8px;margin-top:18px}.lesson-actions button{width:100%;min-height:44px}.cases{padding:35px 0 48px}.cases-head{display:block;margin-bottom:14px}.cases-intro{margin-top:10px}.case-grid{grid-template-columns:minmax(0,1fr);gap:10px}.case-card{padding:16px;border-radius:16px}.case-card h3{font-size:21px}.case-block{padding-top:9px;margin-top:9px}.case-check{margin-top:12px}}    @media(max-width:760px){
-      .shell{width:100%;max-width:none;padding-inline:18px}
-      .layout{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
-      .outline,.lesson{width:100%;min-width:0}
-      .outline{margin:0}
-      .lesson-list{width:100%}
-      .lesson-button{flex:0 0 132px;min-height:62px}
-      .lesson-button b{font-size:13px}
-      .hero p{font-size:16px}
-      .promise{font-size:14px}
-      .lesson h2{font-size:34px}
-      .lead{font-size:16px}
-      .outcome strong{font-size:12px}
-      .outcome span,.content-card p,.content-card li,.callout p{font-size:14px}
-      .content-card h3,.callout strong{font-size:15px}
-      .prompt-head strong{font-size:14px}
-      .prompt-box pre{font-size:13px;line-height:1.7}
-      .copy{font-size:13px;min-height:44px}
-      .case-grid{grid-template-columns:minmax(0,1fr);width:100%}
-      .case-card{width:100%;padding:20px}
-      .case-card h3{font-size:25px}
-      .case-kind{font-size:13px}
-      .case-problem,.case-block p,.case-block ol{font-size:14px;line-height:1.65}
-      .case-block b{font-size:14px}
-      .case-check{font-size:14px;line-height:1.6}
-      .assumption{font-size:12px}
-      .flow-map{padding:18px 15px;border-radius:18px;margin-bottom:14px}.flow-map h2{font-size:25px}.flow-lead{font-size:15px;line-height:1.6}.flow-steps,.bigger-steps{grid-template-columns:minmax(0,1fr);gap:18px}.flow-step{min-height:70px;padding:12px 13px}.flow-steps li:not(:last-child)::after,.bigger-steps li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-18px;transform:translate(50%,50%)}.loop-note{font-size:13px}.bigger-intro{display:grid;gap:1px}.flow-hint{font-size:13px}.footer{font-size:12px}
-    }
-    .flow-map{margin:0 0 18px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:22px}.flow-kicker{font-size:11px;font-weight:750;letter-spacing:.08em;color:var(--purple)}.flow-map h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.045em;margin:7px 0}.flow-lead{font-size:15px;color:#606166;margin:0 0 18px}.flow-steps,.bigger-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}.flow-steps{grid-template-columns:repeat(4,minmax(0,1fr))}.flow-steps li,.bigger-steps li{position:relative;min-width:0}.flow-steps li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translate(50%,-50%);color:#9a96bc;font-weight:800;z-index:1}.flow-step{width:100%;height:100%;min-height:98px;border:1px solid #e8e5f6;background:#faf9ff;border-radius:15px;text-align:left;padding:12px;display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;align-content:center;align-items:center}.flow-step:hover,.flow-step:focus-visible{border-color:var(--purple);background:var(--lav)}.flow-number{grid-row:1/3;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff;font-size:12px;font-weight:750}.flow-step strong{font-size:13px;line-height:1.35}.flow-step small{font-size:11px;color:#73747a;line-height:1.4;margin-top:3px}.loop-note{margin:11px 0 18px;color:#5b4fbe;font-size:13px;font-weight:700}.loop-note span{font-size:18px;margin-right:4px}.bigger-flow{border-top:1px solid var(--line);padding-top:15px}.bigger-intro{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.bigger-intro strong{font-size:14px}.bigger-intro span,.flow-hint{font-size:12px;color:#73747a}.bigger-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.bigger-steps .flow-step{min-height:76px;background:#f7f7f4;border-color:#ecebe5}.bigger-steps li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translate(50%,-50%);color:#9a9b91;font-weight:800;z-index:1}.flow-hint{margin:11px 0 0}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-  </style>
-</head>
-<body>
-  <header class="shell"><nav class="nav" aria-label="主導覽"><a class="brand" href="./"><span class="brand-mark">✳</span>AI Guide</a><div class="nav-actions"><a class="nav-case" href="#case-studies">案例拆解 ↓</a><a class="nav-back" href="./">← 回到首頁</a></div></nav></header>
-  <main class="shell">
-    <section class="hero"><div><div class="eyebrow">AI Guide · 動手做系列</div><h1>用一句話，<br>做出第一個 App。</h1><p>先把想法告訴 AI，做出一個能玩的飲料抽選器。玩過一次，再慢慢加上你喜歡的東西。</p></div><div class="time-card"><strong>6 個小任務</strong><span>約 30 分鐘 · 先玩再深入</span></div></section>
-    <div class="promise"><b>這堂課的成果</b><span>先做一個會抽飲料的小工具，再讓它變成你喜歡的樣子。學會這個方法，也能拿來做更大的 App。</span></div>
-    <section class="flow-map" aria-labelledby="flow-title">
-      <div class="flow-kicker">先看全貌</div>
-      <h2 id="flow-title">AI 開發的心法，其實很簡單。</h2>
-      <p class="flow-lead">你說想做什麼，AI 先做一版；你自己試，再告訴它哪裡要改。</p>
-      <ol class="flow-steps" aria-label="AI 開發小循環">
-        <li><button class="flow-step" type="button" data-flow-lesson="0"><span class="flow-number">1</span><strong>說出一個點子</strong><small>「我想做一個……」</small></button></li>
-        <li><button class="flow-step" type="button" data-flow-lesson="0"><span class="flow-number">2</span><strong>請 AI 先做出來</strong><small>先做最簡單的版本</small></button></li>
-        <li><button class="flow-step" type="button" data-flow-lesson="0"><span class="flow-number">3</span><strong>自己打開來玩</strong><small>看看它是不是你想的樣子</small></button></li>
-        <li><button class="flow-step" type="button" data-flow-lesson="1"><span class="flow-number">4</span><strong>告訴 AI 哪裡要改</strong><small>不滿意就再試一次</small></button></li>
-      </ol>
-      <div class="loop-note"><span aria-hidden="true">↶</span> 不滿意，就回去告訴 AI「哪裡改成什麼」。</div>
-      <div class="bigger-flow">
-        <div class="bigger-intro"><strong>想做更大的 App？</strong><span>把下面幾件事一個一個做好。</span></div>
-        <ol class="bigger-steps" aria-label="完整 App 開發流程">
-          <li><button class="flow-step" type="button" data-flow-lesson="3"><span class="flow-number">5</span><strong>拆成小事情</strong><small>先挑最重要的一件</small></button></li>
-          <li><button class="flow-step" type="button" data-flow-lesson="4"><span class="flow-number">6</span><strong>請 AI 一件件完成</strong><small>做一段，就試一段</small></button></li>
-          <li><button class="flow-step" type="button" data-flow-lesson="5"><span class="flow-number">7</span><strong>試好用，再分享</strong><small>找別人也來試試看</small></button></li>
-        </ol>
-      </div>
-      <p class="flow-hint">點流程裡任何一步，就能直接看這一步怎麼做。</p>
-    </section>
-    <div class="layout">
-      <aside class="outline" aria-label="課程目錄"><div class="outline-head"><strong>課程進度</strong><span class="progress-label" id="progress-label">0 / 6 完成</span></div><div class="progress" aria-hidden="true"><i id="progress-bar"></i></div><div class="lesson-list" id="lesson-list"></div></aside>
-      <article class="lesson" aria-live="polite" id="lesson-panel"></article>
-    </div>
-    <section class="cases" id="case-studies" aria-labelledby="case-title">
-      <div class="cases-head">
-        <div>
-          <div class="eyebrow">把方法帶到真實產品</div>
-          <h2 id="case-title">三種 App，三種開發重點。</h2>
-        </div>
-        <p class="cases-intro">先看看使用的人要做什麼，再把工作切成小步驟。每個例子都會說明先做什麼、怎麼請 AI 幫忙、怎麼確認做好了。</p>
-      </div>
-      <div class="case-grid">
-        <article class="case-card">
-          <span class="case-index">CASE 01</span>
-          <h3>Koolo</h3>
-          <span class="case-kind">語言學習 · 即時 AI 語音</span>
-          <p class="case-problem">Koolo 可以陪人練習說話、學語言和改發音。做新功能時，先選一件最重要的事做好，不要一次全部塞進去。</p>
-          <div class="case-block">
-            <b>先切出一條核心流程</b>
-            <p>選一個練習情境 → 跟老師說話 → 看見說了什麼和怎麼改 → 結束後知道下一步。</p>
-          </div>
-          <div class="case-block">
-            <b>怎麼分段交給 AI</b>
-            <ol>
-              <li>先做好一個「開始練習」按鈕。</li>
-              <li>再讓使用者真的能和 AI 說話，也看得到對話文字。</li>
-              <li>最後加上簡單的練習建議，並試試看網路斷掉、再接回來和結束通話時是否正常。</li>
-            </ol>
-          </div>
-          <div class="case-block">
-            <b>驗收看這些</b>
-            <p>不開麥克風時有清楚說明；說的話有被收到；結束後畫面回到正常；手機上的按鈕和文字不會擋住彼此。</p>
-          </div>
-          <div class="case-check"><b>給開發 AI 的關鍵</b>先看看現在的通話功能怎麼運作，接著沿用它，不要再做一套一樣的。</div>
-        </article>
-        <article class="case-card">
-          <span class="case-index">CASE 02</span>
-          <h3>Koolo Deck</h3>
-          <span class="case-kind">電腦上的工作桌 · 多位 AI 幫手</span>
-          <p class="case-problem">Koolo Deck 是電腦上的 AI 工作桌。你可以安排不同 AI 做事、看它做到哪裡，也能把工作交給另一個 AI。</p>
-          <div class="case-block">
-            <b>先切出一條核心流程</b>
-            <p>選一位 AI 幫手 → 交代一件工作 → 看它正在做還是做完了 → 看看結果。</p>
-          </div>
-          <div class="case-block">
-            <b>怎麼分段交給 AI</b>
-            <ol>
-              <li>先放幾位假的 AI 幫手，畫出它們正在做事或已做完的畫面。</li>
-              <li>再接上真的工作畫面，確認交代的文字送得出去，結果也看得到。</li>
-              <li>最後讓 AI 幫手可以把工作交給另一位。其他工具之後再一個一個接上。</li>
-            </ol>
-          </div>
-          <div class="case-block">
-            <b>驗收看這些</b>
-            <p>工作有交給對的人，不會跑錯地方；畫面顯示的進度是真的；關掉工作畫面後不會繼續偷跑。</p>
-          </div>
-          <div class="case-check"><b>給開發 AI 的關鍵</b>先說清楚每位幫手負責什麼，再挑一條最重要的工作流程來做。</div>
-        </article>
-        <article class="case-card">
-          <span class="case-index">CASE 03</span>
-          <h3>路況開拍圖</h3>
-          <span class="case-kind">手機記錄 · 地圖呈現</span>
-          <p class="case-problem">把路上看到的狀況拍下來、記住位置，之後能在地圖上找到。要特別試試拍照和位置權限是否正常。</p>
-          <div class="case-block">
-            <b>先切出一條核心流程</b>
-            <p>拍照 → 確認在哪裡、什麼時候 → 寫一句話 → 存好後在地圖找到照片。</p>
-          </div>
-          <div class="case-block">
-            <b>怎麼分段交給 AI</b>
-            <ol>
-              <li>先用幾張範例照片，做出地圖和照片卡片。</li>
-              <li>再讓手機可以拍照，也能選擇要不要分享位置。</li>
-              <li>最後試試照片有沒有存好、同一張會不會存兩次，以及網路不好時會怎樣。</li>
-            </ol>
-          </div>
-          <div class="case-block">
-            <b>驗收看這些</b>
-            <p>不分享位置也能自己選地點；照片和地點配對正確；網路不好時已寫的內容還在；地圖上的位置沒有跑錯。</p>
-          </div>
-          <div class="case-check"><b>給開發 AI 的關鍵</b>先確認「拍照、存起來、在地圖找到」都可以，再加入分享等新功能。</div>
-          <div class="assumption">此案例以「拍照＋位置＋時間＋地圖紀錄」作為課程練習假設。</div>
-        </article>
-      </div>
-    </section>
-  </main>
-  <footer class="shell"><div class="footer"><span>AI Guide · 把方法學會，工具換了也能繼續做。</span><a href="./">返回 AI Guide 首頁 ↗</a></div></footer>
-  <script>
-    const lessons = [
-      {
-        title:"先做出第一個能玩的 App",
-        time:"3 分鐘",
-        lead:"先不用寫規格。把一段簡單的話交給會幫你做 App 的 AI，做出「今天喝什麼？」飲料抽選器，親眼看它在手機瀏覽器動起來。",
-        outcome:"第一次感受到：我只說了想法，真的就做出了一個能按的 App。",
-        why:"先成功一次，比先背一堆開發名詞更重要。第一個作品刻意做小，不用登入、資料庫或付費服務。",
-        example:"一頁飲料抽選器\n按一下按鈕\n畫面隨機出現一種飲料\n手機瀏覽器直接開啟",
-        points:["先選一件一看就懂的小事","讓 AI 做出能立刻試的版本","按按鈕確認它真的有反應"],
-        warning:"先別從社群平台、外送或多人同步開始。第一堂只要讓一個按鈕完成一件事。",
-        task:"把下面這段話交給會幫你做 App 的 AI，打開它做出來的畫面，按按鈕試試看。",
-        prompt:"請幫我做一個「今天喝什麼？」飲料抽選器。\n\n我想要：\n- 一個簡潔、可愛、手機上好操作的單頁 App\n- 畫面上有標題、一句簡短說明和「幫我抽一杯」按鈕\n- 按下按鈕後，從珍珠奶茶、拿鐵、烏龍茶、檸檬茶中隨機選一杯並顯示\n- 請做成一個不用登入、打開網頁就能玩的簡單小工具\n- 如果這個資料夾裡還沒有作品，請做一個能直接打開的網頁；如果已經有東西，先看清楚再修改，不要刪掉其他內容\n\n完成後告訴我怎麼打開預覽，以及你實際做了哪些功能。"
-      },
-      {
-        title:"告訴 AI 哪裡要改",
-        time:"4 分鐘",
-        lead:"你已經有第一個作品了。接下來不用重做，試著告訴 AI 你喜歡的配色、店名和飲料清單，看它怎麼把小作品變成你的版本。",
-        outcome:"知道做 App 可以從一個小改動開始，邊看結果邊說「這裡改成我喜歡的樣子」。",
-        why:"很多人以為要先把所有需求想完才能開始。其實先看到畫面，再指出一個地方想改，會更容易講清楚。",
-        example:"改標題：今天想喝哪一杯？\n改配色：奶油白底、草莓粉按鈕\n加選項：抹茶、豆漿、氣泡水",
-        points:["一次只指定一兩個改動","說明改完後想看到的樣子","預覽結果，不喜歡就再補一句"],
-        warning:"不用一次丟十個要求。小步修改容易看出是哪一句讓結果變好或變壞。",
-        task:"選一個標題、一組顏色或兩種飲料，請 AI 幫你改完並打開預覽。",
-        prompt:"請接著修改目前的飲料抽選器，不要重做整個專案：\n\n- 把標題改成「今天想喝哪一杯？」\n- 換成奶油白背景和草莓粉主按鈕，文字保持清楚好讀\n- 飲料選項加入抹茶拿鐵和氣泡水\n- 手機畫面上的按鈕要容易點，文字不要擠在一起\n\n完成後列出改了哪些地方，並告訴我怎麼重新預覽。"
-      },
-      {
-        title:"讓 App 記得你喜歡的飲料",
-        time:"5 分鐘",
-        lead:"現在讓抽到的飲料可以收藏。這是從「會動的小作品」走到「有自己用途的 App」的一小步。",
-        outcome:"會請 AI 一次新增一個功能，並說清楚資料要留下來的方式。",
-        why:"每加一個功能就多一種狀態要處理。先在同一台裝置保存收藏，不急著做帳號或雲端同步。",
-        example:"抽到飲料 → 點收藏 → 加入收藏清單 → 重新整理後仍看得到",
-        points:["先畫出使用者會做的動作","說明操作後畫面要怎麼變","講清楚資料在重新整理後是否保留"],
-        warning:"收藏先存在這台裝置裡。換另一台裝置時看不到，想要大家一起用的功能可以以後再加。",
-        task:"請 AI 加入收藏按鈕，收藏後可以看到清單，重新整理頁面後仍然保留。",
-        prompt:"請在目前的飲料抽選器加上「收藏這杯」功能，不要重寫其他部分。\n\n操作流程：抽出飲料後，使用者可以按收藏；收藏品項會顯示在收藏清單；重複收藏同一杯不要新增重複資料；重新整理頁面後收藏仍在。\n\n請先讓它在同一台裝置記住收藏，不用帳號或網路服務。完成後請依序測試新增、重複收藏、重新整理和移除收藏。"
-      },
-      {
-        title:"想做更大的 App？先做最重要的一件事",
-        time:"6 分鐘",
-        lead:"想做更大的 App 時，先想三件事：誰會用？他遇到什麼麻煩？第一版要幫他做好哪一件事？",
-        outcome:"把較大的 App 想法收斂成一條能交給 AI 開始做的使用流程。",
-        why:"AI 很會照要求增加功能，也可能一次加太多。先說清楚第一版的範圍，就能用小步驟慢慢驗證。",
-        example:"家庭採買清單\n第一版：新增品項、勾選已買、刪除、重新整理後保留\n之後再做：帳號、多人同步、推播",
-        points:["說出主要使用者和目前困擾","挑一條最重要的使用流程","列出第一版先不做的功能"],
-        warning:"登入、付款、地圖、即時同步都會增加不少工作。先確認核心流程值得做，再逐步加上去。",
-        task:"挑一個你真的想做的 App，寫下第一版要讓使用者完成的一件事。",
-        prompt:"我想做一個讓家人一起管理採買清單的 App。請先不要寫程式，幫我把第一版收斂清楚。\n\n使用者：一起安排家中採買的家人\n目前困擾：紙上清單容易忘帶，也看不出哪些已經買好\n\n請整理成：主要使用者、目前麻煩、第一版的一條核心流程、3 至 5 個可驗收行為、暫時不做的功能。如果重要資訊不足，先問我最多 3 個問題。"
-      },
-      {
-        title:"一次請 AI 做一小段",
-        time:"7 分鐘",
-        lead:"作品變大時，先請 AI 看看現在已經做好什麼，再請它改一小部分。改完要自己打開來試，看看有沒有弄壞別的地方。",
-        outcome:"學會請 AI 一次做一件小事，原本做好的東西也要留下來。",
-        why:"一次做完整個 App 很難檢查。先讓一件重要的事情從頭到尾都能用，才容易知道哪裡要修。",
-        example:"先看看作品和注意事項\n先做好一個小地方\n告訴你改了什麼，怎麼試\n確認沒問題，再做下一件",
-        points:["先看看原本的作品和說明","一次只請它做一件看得見結果的小事","請它說清楚改了什麼、你可以怎麼試"],
-        warning:"密碼和個人資料不要交給 AI。AI 沒有真的試過的事情，也不能說成已經成功。",
-        task:"挑一件小事交給 AI，先請它看看你原本的作品，再開始修改。",
-        prompt:"請先看看這個作品原本有哪些畫面和功能，告訴我你準備改哪裡。先不要刪除或重做其他內容。\n\n接著只做一件事：在家庭採買清單畫面放上標題、輸入框和新增按鈕。清單還是空的時候，請顯示「還沒有東西，先加一個吧」。保留其他已完成的畫面。\n\n做好後請用簡單的話告訴我改了什麼、我要按哪裡試試看，還有哪些地方你還沒確認。"
-      },
-      {
-        title:"自己試玩，再分享給別人",
-        time:"6 分鐘",
-        lead:"做完要自己按一遍，看看手機上好不好用，再分享給別人試試。別人的想法可以幫你決定下一步。",
-        outcome:"能自己試出 App 好不好用，然後把作品分享出去。",
-        why:"AI 回覆「完成」不代表使用流程真的順。自己從頭操作，才會發現按鈕、資料保存和手機排版的問題。",
-        example:"新增品項 → 標記已買 → 重新整理 → 確認狀態還在 → 手機上再操作一次",
-        points:["按照完成條件逐步操作","檢查手機尺寸與重新整理後狀態","確認你打開的是最新版本"],
-        warning:"如果會刪掉重要資料、花錢或改變別人的使用權限，要先說清楚會發生什麼事，並想好怎麼改回來。",
-        task:"寫下 3 件你想試的事，請 AI 幫你修好不好用的地方。",
-        prompt:"請陪我試用這個 App，先照下面步驟操作：\n\n1. 從空畫面開始新增一個品項或記錄。\n2. 完成一個主要操作，再重新整理頁面確認資料狀態。\n3. 在手機寬度下操作主要按鈕，確認文字沒有被裁切或擠在一起。\n\n每一步都告訴我有沒有成功。哪裡不順，就先修好再試一次。最後用簡單的話告訴我怎麼打開作品分享給別人。"
-      }
-    ];
-    const list = document.querySelector('#lesson-list');
-    const panel = document.querySelector('#lesson-panel');
-    const done = new Set(JSON.parse(localStorage.getItem('ai-guide-app-course-v2-done') || '[]'));
-    let active = 0;
-    function render() {
-      list.innerHTML = lessons.map((lesson,index) => '<button class="lesson-button ' + (index===active?'active':'') + '" type="button" data-index="' + index + '" aria-current="' + (index===active?'step':'false') + '"><span class="no">' + String(index+1).padStart(2,'0') + '</span><b>' + lesson.title + '</b><small>' + lesson.time + '</small>' + (done.has(index)?'<span class="done-mark" aria-label="已完成">✓</span>':'') + '</button>').join('');
-      const item=lessons[active];
-      panel.innerHTML='<div class="lesson-top"><span class="lesson-tag">任務 '+String(active+1).padStart(2,'0')+' / '+lessons.length+'</span><span class="lesson-time">'+item.time+'</span></div><h2>'+item.title+'</h2><p class="lead">'+item.lead+'</p><div class="outcome"><strong>學完你會</strong><span>'+item.outcome+'</span></div><div class="content-grid"><section class="content-card"><h3>為什麼</h3><p>'+item.why+'</p></section><section class="content-card example"><h3>看一個例子</h3><p>'+item.example+'</p></section><section class="content-card"><h3>照著做</h3><ul>'+item.points.map(point=>'<li>'+point+'</li>').join('')+'</ul></section><section class="content-card warning"><h3>小提醒</h3><p>'+item.warning+'</p></section></div><div class="callout"><strong>輪到你了</strong><p>'+item.task+'</p></div><section class="prompt-box"><div class="prompt-head"><strong>把這段話交給 AI</strong><button class="copy" id="copy-prompt" type="button">複製提示詞</button></div><pre id="prompt-text"></pre></section><div class="lesson-actions"><button class="mark-done '+(done.has(active)?'checked':'')+'" id="mark-done" type="button">'+(done.has(active)?'✓ 已完成 · 取消標記':'標記這一步完成')+'</button><button class="next" id="next-lesson" type="button">'+(active===lessons.length-1?'回到第一步':'下一步 →')+'</button></div>';
-      document.querySelector('#prompt-text').textContent=item.prompt;
-      const count=done.size;
-      document.querySelector('#progress-label').textContent=count+' / '+lessons.length+' 完成';
-      document.querySelector('#progress-bar').style.width=(count/lessons.length*100)+'%';
-      list.querySelectorAll('[data-index]').forEach(button=>button.addEventListener('click',()=>{active=Number(button.dataset.index);render()}));
-      document.querySelector('#mark-done').addEventListener('click',()=>{if(done.has(active)){done.delete(active)}else{done.add(active)}localStorage.setItem('ai-guide-app-course-done',JSON.stringify([...done]));render()});
-      document.querySelector('#next-lesson').addEventListener('click',()=>{active=(active+1)%lessons.length;render();document.querySelector('.lesson').scrollIntoView({behavior:'smooth',block:'start'})});
-      document.querySelector('#copy-prompt').addEventListener('click',async event=>{const button=event.currentTarget;try{await navigator.clipboard.writeText(item.prompt);button.textContent='已複製 ✓'}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(document.querySelector('#prompt-text'));selection.removeAllRanges();selection.addRange(range);button.textContent='已選取，請複製'}setTimeout(()=>button.textContent='複製提示詞',1600)});
-    }
-    render();
-    document.querySelectorAll("[data-flow-lesson]").forEach(button=>button.addEventListener("click",()=>{active=Number(button.dataset.flowLesson);render();document.querySelector(".lesson").scrollIntoView({behavior:"smooth",block:"start"})}));
-  </script>
-</body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 AI 做第一個 App · AI Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 18px 64px;max-width:920px;background:#f7f6f1;color:#232039;font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #dedbd5}
+a,summary{color:#5141bc;font-weight:700;cursor:pointer}
+nav a{text-decoration:none}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:24px 0 14px;line-height:1.22}
+h2{font-size:25px;line-height:1.35}
+button,input,.go{font:inherit;color:inherit;border:1px solid #dad7e6;border-radius:14px;background:white;padding:10px 14px;cursor:pointer;min-height:48px}
+button:hover,button[aria-pressed=true]{background:#eeeaff;border-color:#6554d9}
+.primary,.go{display:inline-block;text-decoration:none;background:#5744ce;color:white;font-weight:bold;border:0}
+.primary:hover,.go:hover{background:#4131aa}
+.flow{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;color:#6554d9}
+.flow a{display:grid;text-align:center;place-items:center;text-decoration:none;font-size:16px}
+.flow b{background:#e8e4ff;border-radius:50%;width:30px;line-height:30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section,details,.card{background:white;border:1px solid #e1dfdb;border-radius:22px;padding:clamp(16px,3vw,28px);min-width:0}
+section,details{margin-top:18px;scroll-margin-top:12px}
+.grid section{margin:0}
+#play{background:#e4f5d9;text-align:center;align-self:start}
+#play.pink{background:#ffdfeb}
+.pink .primary{background:#ac255a}
+#cup{font-size:76px;line-height:1.3;display:block}
+#draw, .choices button{width:100%}
+#result{font-size:23px;font-weight:bold;display:block;margin-bottom:12px}
+#feedback{margin:12px 0 0}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left}
+.choices button:before{content:'＋ ';color:#5744ce}
+.choices [aria-pressed=true]:before{content:'✓ '}
+small,.tag{font-size:15px;color:#5141bc;font-weight:700}
+blockquote,.bubble{margin:12px 0;background:#f1efff;padding:14px;border-radius:16px 16px 3px 16px}
+input{width:100%;margin:6px 0;cursor:text}
+summary{font-size:20px}
+details p{margin:12px 0}
+.card{text-align:center;background:#f4f8ed;margin:12px 0;font-size:20px}
+.card strong{display:block;margin:10px 0}
+ol{padding-left:24px}
+li{margin-bottom:10px}
+@media(max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}body{padding-inline:14px}.flow a{font-size:15px}#cup{font-size:58px}.flow{margin-bottom:12px}}
+@media(max-width:350px){.flow a{font-size:14px}.flow{font-size:12px}}
+</style>
+<nav><a href="./">✳ AI Guide</a><a href="#cases">看三個例子 ↓</a></nav>
+<main>
+<h1>今天喝什麼？做個 App 幫你選</h1>
+<div class="flow"><a href="#idea"><b>1</b>說點子</a>→<a href="#make"><b>2</b>請 AI 做</a>→<a href="#play"><b>3</b>自己玩</a>→<a href="#change"><b>4</b>再改一點</a></div>
+<div class="grid">
+<section id="play">
+<small>先玩一次 · 飲料抽抽樂</small>
+<span id="cup" aria-hidden="true">🧋</span>
+<output id="result">猜猜會抽到什麼？</output>
+<button class="primary" id="draw">幫我抽一杯</button>
+<div id="history" aria-live="polite"></div>
+<p id="feedback" aria-live="polite">按一下，看看杯子會變成什麼。</p>
+</section>
+<section id="change">
+<span class="tag">換你當設計師</span>
+<h2>你想改哪裡？</h2>
+<p>點一句話，看範例怎麼變。再點一次就能改回來。</p>
+<div class="choices">
+<button aria-pressed="false">把背景換成草莓粉</button>
+<button aria-pressed="false">抽的時候，讓圖案搖一搖</button>
+<button aria-pressed="false">抽到結果時，叮一聲</button>
+<button aria-pressed="false">記住最近三次抽到的結果</button>
+</div>
+<small>這裡用做好的範例示範，沒有連上 AI。</small>
+</section>
+</div>
+<section id="idea">
+<span class="tag">01 · 說點子</span>
+<h2>換成你想抽的東西</h2>
+<p>想不到下課要玩什麼？把飲料換成「跳繩、躲避球、捉迷藏」。</p>
+<label for="items">填兩個以上，用頓號隔開</label>
+<input id="items" maxlength="100" value="珍珠奶茶、柳橙汁、牛奶、蘋果汁">
+<p id="hint" role="status"></p>
+<button id="try" class="primary">試抽我的選項 ↑</button>
+</section>
+<section id="make">
+<span class="tag">02 · 請 AI 做</span>
+<h2>把這句話帶到 AI 聊天室</h2>
+<p>上面選的改法也會一起帶過去。</p>
+<blockquote id="prompt"></blockquote>
+<div class="row"><button class="primary" id="copy">複製這句話</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">打開 ChatGPT ↗</a></div>
+<ol>
+<li>請家長或老師陪你打開聊天室。點打字的地方，貼上剛才那句話，再按送出。</li>
+<li>等 AI 做好，打開它給你的網頁檔或預覽。只看到程式碼？回它「請給我可以下載的網頁檔，教我怎麼打開。」</li>
+<li>打開作品，連按三次。每次都有出現清單裡的東西嗎？抽到一樣的也算喔！</li>
+</ol>
+<details><summary>看一次怎麼說、怎麼改</summary>
+<p>對話示範</p><div class="bubble">我想做一個按一下就能抽飲料的網頁。</div>
+<div class="card">🧋 珍珠奶茶<br><small>抽一杯</small></div>
+<p>在手機上試了一下，發現按鈕好小。</p>
+<div class="bubble">把「抽一杯」放大到跟卡片一樣寬，飲料清單留著。</div>
+<div class="card">🧋 珍珠奶茶<strong class="go" style="display:block">抽一杯</strong></div>
+<p>再用拇指按一次。現在好按了嗎？</p></details>
+</section>
+<section>
+<span class="tag">03 · 自己玩　04 · 再改一點</span>
+<h2>按了沒反應，怎麼說？</h2>
+<p>告訴 AI 你按了哪裡、看到了什麼、希望發生什麼事。</p>
+<blockquote>我按了「抽一杯」，畫面還是空白的。請讓飲料名字出現在按鈕上方。</blockquote>
+<p>改好就再按一次。滿意了，把畫面拿給同學玩，先別教他怎麼按。看看他在哪裡停下來，再一起改。</p>
+<a href="#change">↶ 回去試另一個改法</a>
+</section>
+<h2 id="cases" style="margin-top:36px">大一點的 App 怎麼開始？</h2>
+<p>挑一個點子，按下一步看它怎麼長大。以下是練習用的示意畫面。</p>
+<div id="examples"></div>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const choices=[...document.querySelectorAll('.choices button')]
+const on=i=>choices[i].getAttribute('aria-pressed')==='true'
+const items=()=>[...new Set(el('items').value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean))]
+let recent=[],audio
+function update(){
+ const valid=items().length>=2
+ el('hint').textContent=valid?'':'請填兩個不同的選項，例如「貓、狗」。'
+ el('copy').disabled=el('try').disabled=el('draw').disabled=!valid
+ el('prompt').textContent=valid?'請做一個手機能玩的網頁，按一下就從「'+items().join('、')+'」隨機抽出一個，顯示名字。'+choices.filter((b,i)=>on(i)).map(b=>b.textContent.replace('飲料','選項').replace('三杯','三次')+'。').join('')+'請給我能直接打開的網頁檔。':'請先填好上面的選項。'
+ el('history').textContent=on(3)?'最近抽到的有 '+(recent.join('、')||'…'):''
+ el('play').classList.toggle('pink',on(0))
+ el('copy').textContent='複製這句話'
+}
+function draw(){
+ const a=items(),v=a[Math.floor(Math.random()*a.length)]
+ el('result').textContent=v
+ el('cup').textContent=({'珍珠奶茶':'🧋','柳橙汁':'🍊','牛奶':'🥛','蘋果汁':'🍎'})[v]||'🎁'
+ recent=[v,...recent].slice(0,3)
+ update()
+ el('feedback').textContent='想改哪裡？點一句話試試看。'
+ if(on(1)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el('cup').animate([0,-18,18,-12,12,0].map(d=>({transform:'rotate('+d+'deg)'})),480)
+ if(on(2)){
+ try{
+ audio??=new AudioContext()
+ audio.resume()
+ const osc=audio.createOscillator(),gain=audio.createGain()
+ osc.frequency.value=880
+ gain.gain.value=.09
+ gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.4)
+ osc.connect(gain).connect(audio.destination)
+ osc.start()
+ osc.stop(audio.currentTime+.4)
+ }catch{el('feedback').textContent='這個瀏覽器無法播放音效。'}
+ }
+}
+el('draw').onclick=draw
+choices.forEach((b,i)=>b.onclick=()=>{
+ b.setAttribute('aria-pressed',String(!on(i)))
+ update()
+ if(on(i)&&[1,2].includes(i)&&items().length>=2)draw()
+ el('play').scrollIntoView({block:'nearest'})
+})
+el('items').oninput=()=>{
+ recent=[]
+ el('play').querySelector('small').textContent='我的抽抽樂'
+ el('result').textContent='會抽到什麼？'
+ el('draw').textContent='抽一個'
+ el('cup').textContent='🎁'
+ update()
+}
+el('try').onclick=()=>{draw();el('play').scrollIntoView()}
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('prompt').textContent);el('copy').textContent='已複製 ✓'}
+ catch{const r=document.createRange();r.selectNodeContents(el('prompt'));getSelection().removeAllRanges();getSelection().addRange(r);el('copy').textContent='已選取，請手動複製'}
+}
+update()
+const cases=[
+ ['Koolo · 跟 AI 練英文',['讓我跟老師練習點餐。','🎙️ 開始練習'],['聽不懂，幫我加字幕。','🎙️ What would you like?'],['我卡住時，給我一句提示。','🎙️ What would you like?<strong>💡 I’d like some milk.</strong>']],
+ ['Koolo Deck · 找 AI 幫忙',['我想請一位幫手寫故事。','✍️ 小作家　寫故事中'],['再找一位幫手畫圖。','✍️ 小作家　寫好了<br>🎨 小畫家　等故事'],['把故事交給小畫家。','📖 小兔去旅行 → 🎨<strong>🐇 🎒 🌲</strong>']],
+ ['路況開拍圖 · 找回路上的照片',['我想記下步道上的積水。','📷 💧 步道積水'],['幫照片加上時間。','📷 💧 步道積水　08:30'],['點地圖上的記號就能看照片。','🗺️ 📍 公園步道<strong>💧 步道積水　08:30</strong>']]
+]
+for(const [name,...steps] of cases){
+ const box=document.createElement('details')
+ box.innerHTML='<summary>'+name+'</summary><div aria-live="polite"></div><button>下一步 →</button>'
+ let i=0
+ function show(){
+ const [ask,view]=steps[i]
+ box.querySelector('div').innerHTML='<p>第 '+(i+1)+' 步，跟 AI 說</p><blockquote>'+ask+'</blockquote><div class="card">'+view+'</div>'
+ box.querySelector('button').textContent=i===steps.length-1?'再看一次':'下一步 →'
+ }
+ box.querySelector('button').onclick=()=>{i=(i+1)%steps.length;show()}
+ show()
+ el('examples').append(box)
+}
+</script></html>
