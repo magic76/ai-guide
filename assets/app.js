@@ -85,7 +85,7 @@
           window.showToast('訂閱成功');
         } else if (res.status === 404 || res.status === 405) {
           // Static preview / GitHub Pages fallback before Cloudflare Pages Function is active
-          msg.textContent = '目前是純靜態預覽，訂閱尚未送出。接上 Cloudflare Pages 後即可使用。';
+          msg.textContent = '此網站目前沒有訂閱 API，訂閱尚未送出。請部署到 Cloudflare Pages 並設定 API。';
           window.showToast('尚未接上訂閱服務');
         } else {
           const err = await res.json().catch(() => ({}));
@@ -93,7 +93,7 @@
           window.showToast('訂閱失敗');
         }
       } catch (err) {
-        msg.textContent = '目前無法連到訂閱服務，訂閱尚未送出。請稍後再試。';
+        msg.textContent = '無法連到訂閱服務，訂閱尚未送出。請稍後再試。';
         window.showToast('訂閱未送出');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
