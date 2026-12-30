@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 新聞與白話解讀 — AI Guide</title>
+  <meta name="description" content="不追焦慮，每週精選對 AI 開發與做小工具真正有用的新聞與白話解讀。" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-indigo-700 transition">AI</span>
+        <span class="font-bold text-slate-900 tracking-tight text-base sm:text-lg">AI Guide</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition">首頁</a>
+        <a href="app-development.html" class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition">實戰：個人化日曆</a>
+        <a href="news.html" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white text-slate-900 shadow-sm transition">AI 新聞</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#newsletterSection" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-600 transition shadow-sm">
+          免費訂閱
+        </a>
+        <button type="button" id="mobileMenuBtn" aria-label="開啟選單" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">首頁</a>
+      <a href="app-development.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">實戰：個人化日曆</a>
+      <a href="news.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">AI 新聞</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="inline-block text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-2">AI 新聞 · 編輯 data/news.json 即可更新</span>
+        <h1 class="text-2xl sm:text-4xl font-black text-slate-900">不追焦慮，只看你用得到的 AI 動態</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="newsFilters">
+        <button type="button" data-cat="all" class="news-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">全部</button>
+        <button type="button" data-cat="tools" class="news-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">開發工具</button>
+        <button type="button" data-cat="deploy" class="news-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">部署與雲端</button>
+        <button type="button" data-cat="workflow" class="news-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">實戰心法</button>
+      </div>
+    </div>
+
+    <div id="newsList" class="grid md:grid-cols-2 gap-5"></div>
+
+    <!-- Newsletter Box -->
+    <section id="newsletterSection" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-1 max-w-lg">
+        <h2 class="text-lg font-black text-slate-900">不想每天刷新聞？每週幫你整理一封</h2>
+        <p class="text-sm text-slate-500">只挑對「自己用 AI 做 App」有幫助的更新，附白話解讀與操作建議。</p>
+      </div>
+      <form class="subscribe-form flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+        <input type="email" required placeholder="你的 Email" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500 sm:w-60" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shrink-0">訂閱週報</button>
+        <p class="subscribe-msg text-xs text-emerald-600 hidden sm:self-center"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast opacity-0 pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <footer class="border-t border-slate-200/80 bg-white mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>AI Guide · 用 AI 做出真實能用的 App</span>
+      <span>Muse AI · GitHub · Cloudflare</span>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const fallbackNews = [{"id": "muse-cli-agent", "cat": "tools", "catLabel": "開發工具", "date": "2026-12-30", "title": "為什麼越來越多人改用「終端機 AI 代理」而不是複製貼上？", "summary": "過去用聊天視窗寫程式，最煩的是貼錯檔案位置。現在像 Muse AI 這類代理可以直接讀資料夾、改檔、跑檢查。", "impact": "跨過第一次開終端機的心理門檻後，做一個小工具的速度會比複製貼上快三倍。"}, {"id": "cloudflare-pages-free", "cat": "deploy", "catLabel": "部署與雲端", "date": "2026-12-28", "title": "個人小工具上線選 Cloudflare Pages 的 3 個理由", "summary": "免費額度夠大、綁定 GitHub 後每次存檔自動更新，未來想加後端 API 或收訂閱信也能直接接 Workers / Functions。", "impact": "不用煩惱租主機或每個月燒錢，作品做完 1 分鐘就能傳連結給朋友或在手機打開。"}, {"id": "one-feature-at-a-time", "cat": "workflow", "catLabel": "實戰心法", "date": "2026-12-25", "title": "跟 AI 溝通最省時間的習慣：一次只加一個功能", "summary": "一次塞十個願望給 AI，通常會改出一堆互相打架的 bug。拆成小步驟並搭配 Git 存檔，反而最快完成。", "impact": "養成「改完測試 → 存檔 → 再加下一個」的節奏，就再也不怕 AI 把成品弄壞。"}, {"id": "pick-daily-tool", "cat": "tools", "catLabel": "開發工具", "date": "2026-12-22", "title": "新手第一個專案該做什麼？從「每天會打開的工具」挑起", "summary": "比起做完就關掉的練習題，個人化日曆、記帳或語言練習工具能讓你每天真實使用，自然會想繼續優化。", "impact": "成就感會推動你把整個開發流程走完，這比背任何語法都重要。"}];
+      let allNews = fallbackNews;
+      let activeCat = 'all';
+
+      function renderNews() {
+        const list = document.getElementById('newsList');
+        list.innerHTML = '';
+        const filtered = activeCat === 'all' ? allNews : allNews.filter((n) => n.cat === activeCat);
+        filtered.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:border-indigo-300 transition';
+          card.innerHTML =
+            '<div class="space-y-2">' +
+              '<div class="flex items-center justify-between text-xs">' +
+                '<span class="font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">' + item.catLabel + '</span>' +
+                '<span class="text-slate-400">' + item.date + '</span>' +
+              '</div>' +
+              '<h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug">' + item.title + '</h3>' +
+              '<p class="text-sm text-slate-600 leading-relaxed">' + item.summary + '</p>' +
+            '</div>' +
+            '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed">' +
+              '<strong class="text-slate-900">這對你的意義：</strong>' + item.impact +
+            '</div>';
+          list.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.news-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          document.querySelectorAll('.news-filter').forEach((b) => {
+            const active = b.getAttribute('data-cat') === activeCat;
+            b.className = active
+              ? 'news-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white'
+              : 'news-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50';
+          });
+          renderNews();
+        });
+      });
+
+      fetch('data/news.json')
+        .then((r) => (r.ok ? r.json() : fallbackNews))
+        .then((data) => {
+          if (Array.isArray(data) && data.length) allNews = data;
+          renderNews();
+        })
+        .catch(() => renderNews());
+    })();
+  </script>
+</body>
+</html>
