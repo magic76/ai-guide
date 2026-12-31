@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>趣味個人化日曆 — AI Guide 成品示範</title>
+  <meta name="description" content="先玩玩看一個可以獨立打開的趣味日曆，再跟著 AI Guide 的 6 關課程學怎麼請 AI 做出自己的版本。" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900 bg-slate-50">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm">AI</span>
+        <span class="font-bold text-slate-900 tracking-tight">AI Guide</span>
+      </a>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+        <a href="app-development.html" class="px-3 py-2 rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100">回到 6 關教學</a>
+        <a href="index.html" class="hidden sm:inline px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">首頁</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
+    <div class="mb-5 sm:mb-7">
+      <span class="inline-flex px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">獨立頁面示範 · 可以直接操作</span>
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mt-3">你的趣味個人化日曆</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">這是一個獨立打開的網頁，不是日曆 App 的截圖。你可以換日期、記備忘、加待辦、抽小挑戰；下面這些互動，就是你能一步步請 AI 做出來的功能。</p>
+    </div>
+
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-4 sm:px-6 py-4 text-white flex items-center justify-between gap-3">
+        <div><p class="text-[11px] text-indigo-100">我的日曆</p><h2 id="monthLabel" class="text-lg sm:text-xl font-black">載入中…</h2></div>
+        <div class="flex gap-1.5">
+          <button type="button" id="prevMonth" aria-label="上一個月" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-lg">‹</button>
+          <button type="button" id="todayBtn" class="px-3 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">今天</button>
+          <button type="button" id="nextMonth" aria-label="下一個月" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-lg">›</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-0">
+        <div class="lg:col-span-7 p-3 sm:p-5 border-b lg:border-b-0 lg:border-r border-slate-100">
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-2">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5" aria-label="選擇日期"></div>
+          <p class="text-[11px] text-slate-400 mt-3">有備忘或待辦的日期會有小圓點；點日期就能查看和編輯。</p>
+        </div>
+
+        <div class="lg:col-span-5 p-4 sm:p-5 space-y-4">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div><p class="text-[11px] font-bold text-indigo-600">選到這一天</p><h3 id="selectedLabel" class="text-lg font-black text-slate-900 mt-0.5"></h3></div>
+              <div class="text-right"><p class="text-[10px] text-slate-400">累積星星</p><p id="starCount" class="text-sm font-black text-amber-500">⭐ 0</p></div>
+            </div>
+            <div class="mt-3 rounded-xl bg-violet-50 border border-violet-100 p-3">
+              <p class="text-[10px] font-bold text-violet-600">今天的搞笑稱號</p>
+              <p id="dayTitle" class="text-sm font-black text-slate-900 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-amber-50 border border-amber-100 p-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-bold text-amber-700">一分鐘小挑戰</p>
+              <button type="button" id="newChallengeBtn" class="px-2.5 py-1.5 rounded-lg bg-white text-amber-800 text-[11px] font-bold hover:bg-amber-100">再抽一個</button>
+            </div>
+            <p id="challengeText" class="text-xs text-slate-700 mt-2">用播報員的聲音，說出今天最想完成的事。</p>
+          </div>
+
+          <div class="space-y-2">
+            <label for="noteInput" class="block text-xs font-bold text-slate-700">這天的備忘</label>
+            <textarea id="noteInput" rows="2" maxlength="240" placeholder="寫下行程、想法，或提醒自己的事…" class="w-full resize-y px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <p id="saveStatus" class="text-[10px] text-slate-400">存在這台裝置的瀏覽器裡</p>
+              <button type="button" id="saveNoteBtn" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-indigo-600">儲存備忘</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold text-slate-700">待辦小任務</h3>
+              <span id="dayStarCount" class="text-[11px] font-bold text-amber-600">⭐ 0 顆</span>
+            </div>
+            <form id="taskForm" class="flex gap-2">
+              <label class="sr-only" for="taskInput">新增一件待辦</label>
+              <input id="taskInput" type="text" maxlength="100" placeholder="例如：先把週末時間留起來" class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
+              <button type="submit" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">新增</button>
+            </form>
+            <div id="taskList" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-4 flex items-start justify-between gap-3">
+      <p class="text-[11px] leading-relaxed text-slate-400">這是教學用示範。資料只存在目前瀏覽器的本機儲存，不會同步到其他裝置。</p>
+      <button type="button" id="resetDemoBtn" class="shrink-0 text-[11px] font-semibold text-slate-500 underline underline-offset-2 hover:text-rose-600">重設示範</button>
+    </div>
+
+    <section class="mt-8 sm:mt-10 rounded-2xl bg-slate-900 text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div><p class="text-[11px] font-bold text-indigo-300">想自己做一個嗎？</p><h2 class="text-lg sm:text-xl font-black mt-1">看完成品，再跟著 6 關做出你的版本</h2><p class="text-xs sm:text-sm text-slate-300 mt-1">從挑需求、描述給 AI，到試用、修改和上線。</p></div>
+      <a href="app-development.html" class="shrink-0 inline-flex items-center justify-center px-4 py-3 rounded-xl bg-indigo-500 text-white text-sm font-bold hover:bg-indigo-400">開始 6 關教學 →</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200/80 bg-white mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+      <span>AI Guide · 讓你看見 AI 可以幫你做出什麼</span>
+      <a href="app-development.html" class="hover:text-indigo-600">回到個人化日曆教學</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const storageKey = 'ai-guide-calendar-demo-v1';
+      const titles = ['待辦清道夫 🧹', '拖延魔王退散者 🦸', '行程守門員 🛡️', '生活小隊長 🧢', '時間整理師 🧺', '認真五分鐘冠軍 🏆'];
+      const challenges = [
+        '用播報員的聲音，說出今天最想完成的事。',
+        '站起來伸個懶腰，再挑一件最小的待辦。',
+        '用一句話幫今天取一個電影片名。',
+        '把一件拖很久的小事，拆成 30 秒能開始的第一步。',
+        '對著待辦清單說：「我先收拾你最小的那一項！」',
+        '用三個字形容今天，再把它寫進備忘。'
+      ];
+      const pad = (value) => String(value).padStart(2, '0');
+      const toKey = (date) => date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+      const today = new Date();
+      let currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      let selectedDate = toKey(today);
+      let lastChallengeIndex = -1;
+      let state = {};
+      try {
+        state = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+      } catch (error) {
+        state = {};
+      }
+
+      function sampleDay() {
+        return { note: '週末留一點時間給家人', tasks: [{ id: 'sample-task', text: '把週末時間先留起來', done: false }] };
+      }
+      function dayData(key) {
+        if (!state[key]) state[key] = sampleDay();
+        return state[key];
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+          document.getElementById('saveStatus').textContent = '已存在這台裝置的瀏覽器裡';
+        } catch (error) {
+          document.getElementById('saveStatus').textContent = '瀏覽器未能儲存，請檢查隱私設定';
+        }
+      }
+      function escapeText(value) {
+        return String(value || '');
+      }
+      function titleFor(key) {
+        let hash = 0;
+        for (let i = 0; i < key.length; i += 1) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+        return titles[hash % titles.length];
+      }
+      function dateFromKey(key) {
+        const parts = key.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2], 12);
+      }
+      function formatDate(key) {
+        return dateFromKey(key).toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+      }
+      function totalStars() {
+        return Object.values(state).reduce((sum, day) => sum + (day.tasks || []).filter((task) => task.done).length, 0);
+      }
+      function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        const year = currentMonth.getFullYear();
+        const month = currentMonth.getMonth();
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        document.getElementById('monthLabel').textContent = year + ' 年 ' + (month + 1) + ' 月';
+        grid.innerHTML = '';
+        for (let i = 0; i < firstWeekday; i += 1) {
+          const blank = document.createElement('span');
+          blank.setAttribute('aria-hidden', 'true');
+          grid.appendChild(blank);
+        }
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const date = new Date(year, month, day);
+          const key = toKey(date);
+          const data = state[key];
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = String(day);
+          button.setAttribute('aria-label', (month + 1) + ' 月 ' + day + ' 日' + (key === selectedDate ? '，已選取' : ''));
+          button.setAttribute('aria-pressed', key === selectedDate ? 'true' : 'false');
+          button.className = 'relative min-h-10 sm:min-h-11 rounded-xl text-xs sm:text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-400 ' +
+            (key === selectedDate ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-50 text-slate-700 hover:bg-indigo-50');
+          if (data && (data.note || (data.tasks || []).length)) {
+            const dot = document.createElement('span');
+            dot.className = 'absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ' + (key === selectedDate ? 'bg-white' : 'bg-indigo-500');
+            dot.setAttribute('aria-hidden', 'true');
+            button.appendChild(dot);
+          }
+          button.addEventListener('click', () => {
+            selectedDate = key;
+            renderCalendar();
+            renderDay();
+          });
+          grid.appendChild(button);
+        }
+      }
+      function renderDay() {
+        const data = dayData(selectedDate);
+        document.getElementById('selectedLabel').textContent = formatDate(selectedDate);
+        document.getElementById('dayTitle').textContent = titleFor(selectedDate);
+        document.getElementById('noteInput').value = data.note || '';
+        const taskList = document.getElementById('taskList');
+        taskList.innerHTML = '';
+        if (!data.tasks.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-[11px] text-slate-400 py-2';
+          empty.textContent = '今天還沒有待辦，先加一件很小的事吧。';
+          taskList.appendChild(empty);
+        }
+        data.tasks.forEach((task) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-100 px-2.5 py-2';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = Boolean(task.done);
+          checkbox.className = 'rounded text-indigo-600 focus:ring-indigo-500';
+          checkbox.setAttribute('aria-label', '完成：' + task.text);
+          checkbox.addEventListener('change', () => {
+            task.done = checkbox.checked;
+            saveState();
+            renderDay();
+          });
+          const label = document.createElement('span');
+          label.className = 'min-w-0 flex-1 text-xs ' + (task.done ? 'text-slate-400 line-through' : 'text-slate-700');
+          label.textContent = task.text;
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'px-2 py-1 text-slate-400 hover:text-rose-600 text-xs';
+          remove.textContent = '刪除';
+          remove.setAttribute('aria-label', '刪除待辦：' + task.text);
+          remove.addEventListener('click', () => {
+            data.tasks = data.tasks.filter((item) => item.id !== task.id);
+            saveState();
+            renderCalendar();
+            renderDay();
+          });
+          row.append(checkbox, label, remove);
+          taskList.appendChild(row);
+        });
+        const dayStars = data.tasks.filter((task) => task.done).length;
+        document.getElementById('dayStarCount').textContent = '⭐ ' + dayStars + ' 顆';
+        document.getElementById('starCount').textContent = '⭐ ' + totalStars();
+      }
+
+      document.getElementById('prevMonth').addEventListener('click', () => {
+        currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1);
+        selectedDate = toKey(currentMonth);
+        renderCalendar();
+        renderDay();
+      });
+      document.getElementById('nextMonth').addEventListener('click', () => {
+        currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
+        selectedDate = toKey(currentMonth);
+        renderCalendar();
+        renderDay();
+      });
+      document.getElementById('todayBtn').addEventListener('click', () => {
+        const now = new Date();
+        currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        selectedDate = toKey(now);
+        renderCalendar();
+        renderDay();
+      });
+      document.getElementById('saveNoteBtn').addEventListener('click', () => {
+        dayData(selectedDate).note = document.getElementById('noteInput').value.trim();
+        saveState();
+        renderCalendar();
+      });
+      document.getElementById('taskForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const input = document.getElementById('taskInput');
+        const value = input.value.trim();
+        if (!value) return;
+        dayData(selectedDate).tasks.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), text: value, done: false });
+        input.value = '';
+        saveState();
+        renderCalendar();
+        renderDay();
+        input.focus();
+      });
+      document.getElementById('newChallengeBtn').addEventListener('click', () => {
+        let index = Math.floor(Math.random() * challenges.length);
+        if (challenges.length > 1 && index === lastChallengeIndex) index = (index + 1) % challenges.length;
+        lastChallengeIndex = index;
+        document.getElementById('challengeText').textContent = challenges[index];
+      });
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        if (!window.confirm('要清除這台裝置上的日曆示範資料嗎？')) return;
+        state = {};
+        try { localStorage.removeItem(storageKey); } catch (error) {}
+        renderCalendar();
+        renderDay();
+      });
+      renderCalendar();
+      renderDay();
+    })();
+  </script>
+</body>
+</html>
