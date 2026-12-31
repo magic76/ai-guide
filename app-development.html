@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>實戰攻略：用 Muse AI 做個人化日曆 — AI Guide</title>
-  <meta name="description" content="6 關實戰教學：用 Muse AI + GitHub + Cloudflare Pages，從 0 做出你的個人化日曆並放上手機主畫面。" />
+  <title>實戰攻略：用 Meta Muse 做個人化日曆 Space — AI Guide</title>
+  <meta name="description" content="跟著 6 關在 Meta Muse 裡建立、試用和調整個人化日曆 Space；最後認識獨立網站的進階工具。" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
@@ -44,13 +44,13 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <div class="mb-8 space-y-4">
       <div class="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
-        實戰攻略 · 全 6 關 · Muse AI + GitHub + Cloudflare
+        實戰攻略 · 全 6 關 · Meta Muse Spaces
       </div>
       <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-        從 0 做出你的「個人化日曆」並放上手機
+        在 Meta Muse 裡做出你的「個人化日曆 Space」
       </h1>
       <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-        不講背不起來的程式理論。跟著這 6 關一步一步做，你會在前 10 分鐘先看到成果，遇到改壞再學存檔，最後免費上線成你每天都能打開的專屬網址。
+        不用先寫程式或開終端機。跟著這 6 關在 Muse 裡建立一個日曆 Space，親自試用、調整，再放到 Muse 裡常用的位置。
       </p>
 
       <!-- Progress Bar -->
@@ -76,210 +76,101 @@
     </div>
 
     <div class="space-y-6">
-      <!-- Stage 0 -->
       <section id="step-0" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
         <div class="flex items-start justify-between gap-4">
           <div>
             <span class="text-xs font-bold text-indigo-600">第 0 關 · 先看目標</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">你要做出什麼？一個「完全照你習慣」的日曆</h2>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">先挑一個你真的會用的日曆</h2>
           </div>
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0">
-            <input type="checkbox" data-step="0" class="step-check rounded text-indigo-600" /> 完成
-          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0"><input type="checkbox" data-step="0" class="step-check rounded text-indigo-600" /> 完成</label>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          市面上的日曆 App 不是廣告太多、就是少了你想要的小功能（例如：標出台灣連假、一鍵換成你喜歡的配色、放一個出國倒數計時）。今天我們不用寫程式，直接用 <strong class="text-slate-900">Muse AI</strong> 幫你生出一個乾淨、沒廣告、放在自己網址上的專屬日曆。
-        </p>
-        <div class="grid sm:grid-cols-3 gap-3 pt-1">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-            <p class="text-xs font-bold text-slate-900">1. Muse AI（Muse Code）</p>
-            <p class="text-xs text-slate-500 leading-relaxed">你的 AI 開發助手，負責在電腦上直接建檔、改畫面、幫你抓蟲修錯。</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-            <p class="text-xs font-bold text-slate-900">2. GitHub 免費帳號</p>
-            <p class="text-xs text-slate-500 leading-relaxed">程式碼的雲端存檔庫，改壞了隨時能一鍵回到上一版。</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
-            <p class="text-xs font-bold text-slate-900">3. Cloudflare 免費帳號</p>
-            <p class="text-xs text-slate-500 leading-relaxed">連上 GitHub 後 1 分鐘自動上線，給你一個免費且高速的手機網址。</p>
-          </div>
+        <p class="text-sm text-slate-600 leading-relaxed">例如：你常忘記家人生日、想記錄每天的小事，或想把行程和待辦放在一起。這堂課要做的是一個<strong class="text-slate-900">住在 Meta Muse 裡的個人日曆 Space</strong>，不是獨立網站。</p>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><strong class="text-sm text-slate-900">Meta Muse</strong><p class="text-xs text-slate-500 mt-1 leading-relaxed">用白話描述想法，建立自己會用的互動 Space。</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><strong class="text-sm text-slate-900">先試用，再修改</strong><p class="text-xs text-slate-500 mt-1 leading-relaxed">用實際操作找出問題，一次請 AI 改一件事。</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><strong class="text-sm text-slate-900">自己的網站是下一步</strong><p class="text-xs text-slate-500 mt-1 leading-relaxed">GitHub 和 Cloudflare 會放在最後，當成另一條進階路線。</p></div>
         </div>
       </section>
 
-      <!-- Stage 1 -->
-      <section id="step-1" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
+      <section id="step-1" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
         <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold text-indigo-600">第 1 關 · 10 分鐘破冰</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">別怕黑畫面：3 步讓第一版日曆直接亮起來</h2>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0">
-            <input type="checkbox" data-step="1" class="step-check rounded text-indigo-600" /> 完成
-          </label>
+          <div><span class="text-xs font-bold text-indigo-600">第 1 關 · 做出第一版</span><h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">在 Muse 裡描述你想要的日曆</h2></div>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0"><input type="checkbox" data-step="1" class="step-check rounded text-indigo-600" /> 完成</label>
         </div>
-
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200/80 text-xs sm:text-sm text-amber-900 leading-relaxed">
-          <strong>新手安心提示：</strong>你不用先學指令，也不用先看懂程式碼。先把想做的事告訴 Muse AI，看它做出的畫面，再用白話說你想怎麼調整。
+        <p class="text-sm text-slate-600 leading-relaxed">打開 Meta Muse，建立一個新的 Space。把下面這段話貼給 Muse，再依畫面提示建立：</p>
+        <div class="relative bg-indigo-950 text-indigo-100 rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
+          <button type="button" data-copy="幫我做一個個人化日曆 Space。首頁用月曆格子顯示日期，點一天可以新增或修改備忘，也能勾選當天待辦。請先做出能操作的第一版，完成後告訴我怎麼測試。" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">複製 Prompt</button>
+          <p class="pr-20">「幫我做一個個人化日曆 Space。首頁用月曆格子顯示日期，點一天可以新增或修改備忘，也能勾選當天待辦。請先做出能操作的第一版，完成後告訴我怎麼測試。」</p>
         </div>
-
-        <div class="space-y-3">
-          <p class="text-sm font-bold text-slate-800">步驟 A：準備專案資料夾</p>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">在電腦新增一個資料夾，命名為 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800">my-calendar</code>，然後在 Muse AI 裡選擇這個資料夾作為專案。之後做出的網頁就會放在這裡。</p>
-
-          <p class="text-sm font-bold text-slate-800 pt-2">步驟 B：在 Muse AI 裡貼上這段話</p>
-          <div class="relative bg-indigo-950 text-indigo-100 rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
-            <button type="button" data-copy="幫我在這個資料夾建立一個單頁的個人化日曆網頁 index.html。需要能切換月份、清楚標出今天、點日期可以寫下備忘並存在瀏覽器裡。版面要乾淨現代，手機打開也好看。" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">複製指令</button>
-            <p class="pr-20">「幫我在這個資料夾建立一個單頁的個人化日曆網頁 index.html。需要能切換月份、清楚標出今天、點日期可以寫下備忘並存在瀏覽器裡。版面要乾淨現代，手機打開也好看。」</p>
-          </div>
-
-          <p class="text-sm font-bold text-slate-800 pt-2">步驟 C：立刻驗收你的第一個作品</p>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            等 Muse AI 顯示建立完成後，在資料夾找到 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800">index.html</code> 點兩下用瀏覽器打開。試著點今天的日期寫一句話並重新整理——字還在，代表第一關大成功！
-          </p>
-        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-xs sm:text-sm text-emerald-900"><strong>先看這三件事：</strong>能不能打開日期、能不能記下內容、回到 Space 後內容還在不在。</div>
       </section>
 
-      <!-- Stage 2 -->
       <section id="step-2" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
         <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold text-indigo-600">第 2 關 · 客製化＋白話規格</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">把它變成「你的」日曆：勾選功能，自動組出升級 Prompt</h2>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0">
-            <input type="checkbox" data-step="2" class="step-check rounded text-indigo-600" /> 完成
-          </label>
+          <div><span class="text-xs font-bold text-indigo-600">第 2 關 · 客製化</span><h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">先用一輪，再挑一件事改</h2></div>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0"><input type="checkbox" data-step="2" class="step-check rounded text-indigo-600" /> 完成</label>
         </div>
-
-        <p class="text-sm text-slate-600 leading-relaxed">
-          跟 AI 合作最容易翻車的說法是「幫我做好看一點」。只要把你要的行為寫成條列（工程師稱這叫規格），AI 的準確率會瞬間拉高。勾選你想加的功能，下面會即時幫你組出好用的指令：
-        </p>
-
+        <p class="text-sm text-slate-600 leading-relaxed">先操作日曆：加一個備忘、勾一件待辦，再找一個你希望它更符合自己習慣的地方。勾選下面的想法，產生下一段要交給 Muse 的修改指令。</p>
         <div class="flex flex-wrap gap-2">
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400">
-            <input type="checkbox" value="右上角可以切換 4 種主題色（靛藍、暖橘、森林綠、極簡黑）" checked class="prompt-opt rounded text-indigo-600" />
-            自訂主題色
-          </label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400">
-            <input type="checkbox" value="自動標示台灣國定假日與連假名稱" checked class="prompt-opt rounded text-indigo-600" />
-            台灣連假標示
-          </label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400">
-            <input type="checkbox" value="上方放一個「重要日子倒數」區塊，可自訂目標日期" class="prompt-opt rounded text-indigo-600" />
-            重要日子倒數
-          </label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400">
-            <input type="checkbox" value="支援一鍵切換淺色／深色模式" class="prompt-opt rounded text-indigo-600" />
-            深色模式
-          </label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400">
-            <input type="checkbox" value="備忘資料可以匯出成 JSON 備份，換手機也能還原" class="prompt-opt rounded text-indigo-600" />
-            匯出備份
-          </label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="讓我可以切換不同的日曆主題色" checked class="prompt-opt rounded text-indigo-600" />換主題色</label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="增加一個重要日子的倒數區塊，日期可以自行設定" checked class="prompt-opt rounded text-indigo-600" />重要日倒數</label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="增加每週檢視，可以看到本週行程和待辦" class="prompt-opt rounded text-indigo-600" />每週檢視</label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="讓我可以匯出日曆備忘，方便自己備份" class="prompt-opt rounded text-indigo-600" />備份資料</label>
         </div>
-
         <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
           <button type="button" id="copyGeneratedPromptBtn" class="px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white absolute top-3 right-3">複製這段 Prompt</button>
-          <p class="text-[11px] text-indigo-300 font-bold mb-1.5">自動產生的 Muse AI 升級指令</p>
+          <p class="text-[11px] text-indigo-300 font-bold mb-1.5">給 Muse 的修改指令</p>
           <pre id="generatedPromptBox" class="whitespace-pre-wrap font-sans text-slate-100 pr-24"></pre>
         </div>
       </section>
 
-      <!-- Stage 3 -->
       <section id="step-3" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
         <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold text-indigo-600">第 3 關 · 遇坑才學存檔與除錯</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">AI 把原本好好的版面改壞了怎麼辦？</h2>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0">
-            <input type="checkbox" data-step="3" class="step-check rounded text-indigo-600" /> 完成
-          </label>
+          <div><span class="text-xs font-bold text-indigo-600">第 3 關 · 找問題、講清楚</span><h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">不要只說「壞了」，告訴 Muse 你怎麼操作</h2></div>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0"><input type="checkbox" data-step="3" class="step-check rounded text-indigo-600" /> 完成</label>
         </div>
-
-        <p class="text-sm text-slate-600 leading-relaxed">
-          每個人用 AI 寫 App 都會遇到這一刻：加了新功能，結果舊按鈕突然點不動。養成這兩個習慣，你就再也不怕改壞：
-        </p>
-
+        <p class="text-sm text-slate-600 leading-relaxed">例如你點日期新增備忘，離開再回來卻找不到。把「操作順序、看到什麼、你期待什麼」告訴 Muse，讓它知道要修哪裡。</p>
         <div class="grid md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200/70 space-y-1.5">
-            <p class="text-xs font-bold text-rose-700">✕ 這樣講 AI 會越改越亂</p>
-            <p class="text-xs text-rose-900">「壞掉了，幫我修好。」（AI 不知道你點了哪裡、原本應該怎樣）</p>
-          </div>
-          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/70 space-y-1.5">
-            <p class="text-xs font-bold text-emerald-700">✓ 直接這樣講（附重現步驟）</p>
-            <p class="text-xs text-emerald-900">「我點 1/15 存了備忘，切到 2 月再切回 1 月，剛剛寫的字不見了。先告訴我原因再修，不要動到配色。」</p>
-          </div>
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200/70 space-y-1.5"><p class="text-xs font-bold text-rose-700">太模糊</p><p class="text-xs text-rose-900">「日曆壞掉了，幫我修好。」</p></div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/70 space-y-1.5"><p class="text-xs font-bold text-emerald-700">講出重現方式</p><p class="text-xs text-emerald-900">「我點 15 號加了備忘，切到下個月再切回來，內容不見了。請先找原因，只修備忘保存，不要改版面。」</p></div>
         </div>
-
-        <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 code-block text-xs sm:text-sm overflow-x-auto">
-          <button type="button" data-copy='git init && git add . && git commit -m "第一版個人化日曆"' class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-sans font-semibold text-white">複製存檔指令</button>
-          <p class="text-[11px] text-slate-400 font-sans mb-1">每做完一個滿意的版本，就存一個 Git 存檔點（就像打電動存檔）：</p>
-          <pre>git init &amp;&amp; git add . &amp;&amp; git commit -m "第一版個人化日曆"</pre>
-        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-600">每次只挑一個問題，修完就照原本的操作再走一遍。這樣你才知道改動有沒有真的解決問題。</div>
       </section>
 
-      <!-- Stage 4 -->
       <section id="step-4" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
         <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold text-indigo-600">第 4 關 · 免費上線</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">推上 GitHub → 串 Cloudflare Pages，手機打開就能用</h2>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0">
-            <input type="checkbox" data-step="4" class="step-check rounded text-indigo-600" /> 完成
-          </label>
+          <div><span class="text-xs font-bold text-indigo-600">第 4 關 · 放進日常</span><h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">把這個 Space 放到 Muse 裡順手的位置</h2></div>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0"><input type="checkbox" data-step="4" class="step-check rounded text-indigo-600" /> 完成</label>
         </div>
-
         <ol class="space-y-3 text-sm text-slate-700">
-          <li class="flex gap-3">
-            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-            <div><strong>放上 GitHub</strong>：登入 GitHub → 右上角 <strong>+</strong> → New repository，取名 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">my-calendar</code>。回到 Muse AI 跟它說：「幫我把目前資料夾推上我剛建好的 GitHub 倉庫」。</div>
-          </li>
-          <li class="flex gap-3">
-            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-            <div><strong>授權 Cloudflare 連接 GitHub</strong>：按 <strong>Connect to Git</strong>，授權 Cloudflare 存取你剛建立的 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">my-calendar</code> 儲存庫。選好後，Cloudflare 會自動建立 Pages 專案並部署；建置指令留空、輸出目錄填 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">.</code>。</div>
-          </li>
-          <li class="flex gap-3">
-            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-            <div><strong>裝到手機主畫面</strong>：1 分鐘後會拿到 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">https://my-calendar.pages.dev</code> 網址。用手機打開 → 點分享 → 選「加入主畫面」，它就變成你的專屬 App。</div>
-          </li>
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span><div>回到 Muse 的 Space 清單，打開剛做好的日曆。</div></li>
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span><div>把它加到 Muse 側欄或主要分頁，之後比較容易回來使用。</div></li>
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span><div>重新打開 Space，檢查你新增的備忘還在不在；少了什麼，就回到第 2 關繼續調整。</div></li>
         </ol>
+        <p class="text-xs text-slate-500">這個成果會留在 Muse 裡使用。它目前不是一個可以直接拿到 GitHub 或 Cloudflare 上部署的網站。</p>
       </section>
 
-      <!-- Stage 5 -->
       <section id="step-5" class="bg-gradient-to-br from-indigo-600 to-slate-900 text-white rounded-2xl p-6 sm:p-8 space-y-4">
         <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold text-indigo-200">第 5 關 · 幕後揭密與下一步</span>
-            <h2 class="text-xl sm:text-2xl font-black mt-0.5">從個人化日曆到 koolo.app，只差「多跑幾輪」</h2>
-          </div>
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-white bg-white/15 px-3 py-1.5 rounded-xl border border-white/20 cursor-pointer shrink-0">
-            <input type="checkbox" data-step="5" class="step-check rounded text-indigo-600" /> 完成
-          </label>
+          <div><span class="text-xs font-bold text-indigo-200">第 5 關 · 想做成自己的網站？</span><h2 class="text-xl sm:text-2xl font-black mt-0.5">那是另一條進階路線，先認識每個工具做什麼</h2></div>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-white bg-white/15 px-3 py-1.5 rounded-xl border border-white/20 cursor-pointer shrink-0"><input type="checkbox" data-step="5" class="step-check rounded text-indigo-600" /> 完成</label>
         </div>
-        <p class="text-sm text-indigo-100 leading-relaxed">
-          你剛走完的這 6 關（看目標 → 做第一版 → 客製化 → 存檔除錯 → 上線 → 看真實案例），跟我開發 <strong>koolo.app</strong> 的核心流程一模一樣。差別只在於專案變大時，我們會把需求拆得更細、加上自動化檢查。
-        </p>
-        <div class="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 space-y-3">
-          <h3 class="text-sm sm:text-base font-bold">Cloudflare 不只負責把網頁放上網</h3>
-          <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">把它想成一間小工作室：Pages 是展示作品的地方，D1 是放資料的資料庫，Pages Functions 是接收請求、處理事情的 API。三個接起來，就能做出「有人填表單 → API 收到 → 資料存進資料庫」的完整功能。</p>
-          <div class="grid sm:grid-cols-3 gap-2 text-xs">
-            <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">Pages · 網站基礎設施</strong><span class="text-indigo-100">放網頁、接網址、每次推送自動更新。</span></div>
-            <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">D1 · 資料庫</strong><span class="text-indigo-100">保存使用者之後還要查回來的資料。</span></div>
-            <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">Functions · API</strong><span class="text-indigo-100">接表單、檢查內容，再決定要怎麼存資料。</span></div>
-          </div>
-          <p class="text-xs text-indigo-100 leading-relaxed">這個網站的訂閱表單就是一個現成例子：瀏覽器呼叫 <code class="text-white">/api/subscribe</code>，Function 檢查 Email，再把它寫進 D1。個人化日曆現在先存在你的瀏覽器；要換手機也看得到，才需要把資料改存到 D1。</p>
+        <p class="text-sm text-indigo-100 leading-relaxed">Muse 和 Muse Code 是不同產品。Muse 讓你在 App 裡建立 Space；Muse Code 是給程式專案用的 coding agent，會在終端機工作。要把程式做成自己網域的網站，才會接著用 GitHub 和 Cloudflare。</p>
+        <div class="grid sm:grid-cols-3 gap-2 text-xs">
+          <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">Muse Code · 寫程式</strong><span class="text-indigo-100">在專案資料夾中讀寫程式、執行工具；會用到終端機。</span></div>
+          <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">GitHub · 存程式</strong><span class="text-indigo-100">保存每一版程式，方便查看改了什麼、退回舊版。</span></div>
+          <div class="rounded-xl bg-white/10 p-3"><strong class="block text-white">Cloudflare · 跑網站和 API</strong><span class="text-indigo-100">Pages 放網站，D1 存資料，Pages Functions 接 API 請求。</span></div>
+        </div>
+        <div class="rounded-xl bg-white/10 border border-white/15 p-4 space-y-2">
+          <h3 class="text-sm font-bold">AI Guide 自己就是一個例子</h3>
+          <p class="text-xs text-indigo-100 leading-relaxed">它的網站放在 Cloudflare Pages，電子報表單呼叫 Pages Function API，再把 Email 存進 D1 資料庫。這些是做「獨立網站」會用到的基礎設施，和 Muse Space 是兩種不同成果。</p>
         </div>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="index.html#showcaseSection" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold hover:bg-indigo-50 transition">
-            回首頁看 koolo.app 案例
-          </a>
-          <a href="news.html" class="px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold hover:bg-white/25 transition">
-            去看最新 AI 新聞 →
-          </a>
+          <a href="index.html#showcaseSection" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold hover:bg-indigo-50 transition">回首頁看 koolo.app 案例</a>
+          <a href="news.html" class="px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold hover:bg-white/25 transition">去看最新 AI 新聞 →</a>
         </div>
       </section>
+    </div>
     </div>
   </main>
 
@@ -287,8 +178,8 @@
 
   <footer class="border-t border-slate-200/80 bg-white mt-8">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>AI Guide · 用 AI 做出真實能用的 App</span>
-      <span>Muse AI · GitHub · Cloudflare</span>
+      <span>AI Guide · 用 AI 把想法變成可用的小工具</span>
+      <span>Meta Muse · Muse Code · GitHub · Cloudflare</span>
     </div>
   </footer>
   <script src="assets/app.js"></script>
@@ -323,7 +214,7 @@
           return;
         }
         const lines = selected.map((item, idx) => (idx + 1) + '. ' + item).join('\n');
-        box.textContent = '請幫我升級 index.html 的個人化日曆，保留原本的備忘功能不要改壞，新增以下功能：\n' + lines + '\n完成後請說明你改了哪些地方。';
+        box.textContent = '請在 Muse 裡升級我的個人化日曆 Space，保留原本功能不要改壞，新增以下功能：\n' + lines + '\n完成後請說明你改了哪些地方。';
       }
       document.querySelectorAll('.prompt-opt').forEach((opt) => opt.addEventListener('change', updateGeneratedPrompt));
       document.getElementById('copyGeneratedPromptBtn').addEventListener('click', () => {
