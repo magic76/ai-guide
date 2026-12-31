@@ -84,7 +84,7 @@
           </div>
           <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer shrink-0"><input type="checkbox" data-step="0" class="step-check rounded text-indigo-600" /> 完成</label>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed">例如：你常忘記家人生日、想記錄每天的小事，或想把行程和待辦放在一起。這堂課要做的是一個<strong class="text-slate-900">住在 Meta Muse 裡的個人日曆 Space</strong>，不是獨立網站。</p>
+        <p class="text-sm text-slate-600 leading-relaxed">例如：你常忘記家人生日、想記錄每天的小事，或想把行程和待辦放在一起。這堂課要做的是一個<strong class="text-slate-900">住在 Meta Muse 裡的個人日曆 Space</strong>，再加上搞笑稱號、隨機小挑戰和完成任務拿星星。</p>
         <div class="grid sm:grid-cols-3 gap-3">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><strong class="text-sm text-slate-900">Meta Muse</strong><p class="text-xs text-slate-500 mt-1 leading-relaxed">用白話描述想法，建立自己會用的互動 Space。</p></div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><strong class="text-sm text-slate-900">先試用，再修改</strong><p class="text-xs text-slate-500 mt-1 leading-relaxed">用實際操作找出問題，一次請 AI 改一件事。</p></div>
@@ -99,10 +99,10 @@
         </div>
         <p class="text-sm text-slate-600 leading-relaxed">打開 Meta Muse，建立一個新的 Space。把下面這段話貼給 Muse，再依畫面提示建立：</p>
         <div class="relative bg-indigo-950 text-indigo-100 rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
-          <button type="button" data-copy="幫我做一個個人化日曆 Space。首頁用月曆格子顯示日期，點一天可以新增或修改備忘，也能勾選當天待辦。請先做出能操作的第一版，完成後告訴我怎麼測試。" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">複製 Prompt</button>
-          <p class="pr-20">「幫我做一個個人化日曆 Space。首頁用月曆格子顯示日期，點一天可以新增或修改備忘，也能勾選當天待辦。請先做出能操作的第一版，完成後告訴我怎麼測試。」</p>
+          <button type="button" data-copy="幫我做一個有趣的個人化日曆 Space。首頁用月曆格子顯示日期，點一天可以新增或修改備忘、勾選待辦；每天出現一個搞笑稱號和可重新抽取的一分鐘小挑戰；完成待辦就加一顆星。請先做出能操作的第一版，完成後告訴我怎麼測試。" class="copy-btn absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white">複製 Prompt</button>
+          <p class="pr-20">「幫我做一個有趣的個人化日曆 Space。首頁用月曆格子顯示日期，點一天可以新增或修改備忘、勾選待辦；每天出現一個搞笑稱號和可重新抽取的一分鐘小挑戰；完成待辦就加一顆星。請先做出能操作的第一版，完成後告訴我怎麼測試。」</p>
         </div>
-        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-xs sm:text-sm text-emerald-900"><strong>先看這三件事：</strong>能不能打開日期、能不能記下內容、回到 Space 後內容還在不在。</div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-4 text-xs sm:text-sm text-emerald-900"><strong>先看這三件事：</strong>能不能打開日期並記備忘、能不能抽出小挑戰、完成待辦後星星有沒有增加；回到 Space 後內容還在不在。</div>
       </section>
 
       <section id="step-2" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
@@ -112,10 +112,10 @@
         </div>
         <p class="text-sm text-slate-600 leading-relaxed">先操作日曆：加一個備忘、勾一件待辦，再找一個你希望它更符合自己習慣的地方。勾選下面的想法，產生下一段要交給 Muse 的修改指令。</p>
         <div class="flex flex-wrap gap-2">
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="讓我可以切換不同的日曆主題色" checked class="prompt-opt rounded text-indigo-600" />換主題色</label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="增加一個重要日子的倒數區塊，日期可以自行設定" checked class="prompt-opt rounded text-indigo-600" />重要日倒數</label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="增加每週檢視，可以看到本週行程和待辦" class="prompt-opt rounded text-indigo-600" />每週檢視</label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="讓我可以匯出日曆備忘，方便自己備份" class="prompt-opt rounded text-indigo-600" />備份資料</label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="每天隨機出現一個搞笑稱號，例如「泡茶觀察家」或「拖延魔王退散者」" checked class="prompt-opt rounded text-indigo-600" />搞笑稱號</label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="增加一個可以重新抽取的一分鐘荒謬小挑戰" checked class="prompt-opt rounded text-indigo-600" />抽小挑戰</label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="完成待辦就增加一顆星，並顯示累積星星數" class="prompt-opt rounded text-indigo-600" />任務拿星星</label>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold cursor-pointer hover:border-indigo-400"><input type="checkbox" value="讓我可以切換不同的日曆主題色" class="prompt-opt rounded text-indigo-600" />換主題色</label>
         </div>
         <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 text-xs sm:text-sm leading-relaxed">
           <button type="button" id="copyGeneratedPromptBtn" class="px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold text-white absolute top-3 right-3">複製這段 Prompt</button>

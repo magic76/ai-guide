@@ -119,6 +119,13 @@
                   <button type="button" id="miniNoteSaveBtn" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-indigo-600 transition">儲存</button>
                 </div>
                 <p id="miniNoteDisplay" class="text-xs text-slate-600 min-h-[1rem]"></p>
+                <div class="mt-3 border-t border-slate-200 pt-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div><p class="text-[10px] text-slate-500">今天的搞笑稱號</p><p id="miniDayTitle" class="text-xs font-bold text-violet-700">日曆勇者</p></div>
+                    <button type="button" id="miniChallengeBtn" class="px-2.5 py-1.5 rounded-lg bg-violet-100 text-violet-700 text-[11px] font-bold hover:bg-violet-200 transition">抽個小挑戰</button>
+                  </div>
+                  <p id="miniChallengeText" class="text-[11px] text-slate-600">一分鐘任務：用播報員的聲音說出你今天第一件要做的事。</p>
+                </div>
               </div>
             </div>
           </div>
@@ -264,6 +271,14 @@
         slate: { header: 'bg-slate-800', selected: 'bg-slate-800 text-white', ring: 'ring-slate-800' }
       };
       const holidaysJan2027 = { 1: '元旦', 2: '連假', 3: '連假' };
+      const dayTitles = ['拖延魔王退散者', '泡茶觀察家', '待辦清道夫', '沙發探險隊長', '行事曆守門員', '靈感撿拾員'];
+      const miniChallenges = [
+        '用播報員的聲音說出你今天第一件要做的事。',
+        '把桌上任一樣東西取一個超浮誇的名字。',
+        '站起來伸展 10 秒，假裝自己剛打完最終魔王。',
+        '挑一件兩分鐘內能完成的小事，現在就做掉。',
+        '用三個字形容今天，越奇怪越好。'
+      ];
       const calState = {
         theme: 'indigo',
         showHolidays: true,
@@ -304,6 +319,7 @@
           : '';
         document.getElementById('miniSelectedLabel').textContent = '1 月 ' + calState.selectedDay + ' 日' + holText;
         document.getElementById('miniCountdownBadge').textContent = calState.selectedDay === 1 ? '新年第一天' : '第 ' + calState.selectedDay + ' 天';
+        document.getElementById('miniDayTitle').textContent = dayTitles[(calState.selectedDay - 1) % dayTitles.length];
         const noteText = calState.notes[calState.selectedDay] || '';
         document.getElementById('miniNoteInput').value = noteText;
         document.getElementById('miniNoteDisplay').textContent = noteText ? '📌 ' + noteText : '這天還沒有備忘，打一句試試看！';
@@ -323,6 +339,11 @@
       document.getElementById('miniHolidayToggle').addEventListener('change', (e) => {
         calState.showHolidays = e.target.checked;
         renderMiniCal();
+      });
+
+      document.getElementById('miniChallengeBtn').addEventListener('click', () => {
+        const challenge = miniChallenges[Math.floor(Math.random() * miniChallenges.length)];
+        document.getElementById('miniChallengeText').textContent = '一分鐘任務：' + challenge;
       });
 
       document.getElementById('miniNoteSaveBtn').addEventListener('click', () => {
