@@ -55,7 +55,11 @@
       </div>
     </div>
 
-    <div id="newsList" class="grid md:grid-cols-2 gap-5"></div>
+    <p id="newsCount" class="text-xs text-slate-500 mt-5" aria-live="polite"></p>
+    <div id="newsList" class="grid md:grid-cols-2 gap-5 mt-3"></div>
+    <div class="text-center mt-7">
+      <button type="button" id="loadMoreNews" class="hidden px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-700 hover:border-indigo-300 hover:text-indigo-700 transition">載入更多文章</button>
+    </div>
 
     <!-- Newsletter Box -->
     <section id="newsletterSection" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -85,33 +89,66 @@
       const fallbackNews = [{"id": "muse-cli-agent", "cat": "tools", "catLabel": "開發工具", "date": "2026-12-30", "title": "為什麼越來越多人改用「終端機 AI 代理」而不是複製貼上？", "summary": "過去用聊天視窗寫程式，最煩的是貼錯檔案位置。現在像 Muse AI 這類代理可以直接讀資料夾、改檔、跑檢查。", "impact": "跨過第一次開終端機的心理門檻後，做一個小工具的速度會比複製貼上快三倍。"}, {"id": "cloudflare-pages-free", "cat": "deploy", "catLabel": "部署與雲端", "date": "2026-12-28", "title": "個人小工具上線選 Cloudflare Pages 的 3 個理由", "summary": "免費額度夠大、綁定 GitHub 後每次存檔自動更新，未來想加後端 API 或收訂閱信也能直接接 Workers / Functions。", "impact": "不用煩惱租主機或每個月燒錢，作品做完 1 分鐘就能傳連結給朋友或在手機打開。"}, {"id": "one-feature-at-a-time", "cat": "workflow", "catLabel": "實戰心法", "date": "2026-12-25", "title": "跟 AI 溝通最省時間的習慣：一次只加一個功能", "summary": "一次塞十個願望給 AI，通常會改出一堆互相打架的 bug。拆成小步驟並搭配 Git 存檔，反而最快完成。", "impact": "養成「改完測試 → 存檔 → 再加下一個」的節奏，就再也不怕 AI 把成品弄壞。"}, {"id": "pick-daily-tool", "cat": "tools", "catLabel": "開發工具", "date": "2026-12-22", "title": "新手第一個專案該做什麼？從「每天會打開的工具」挑起", "summary": "比起做完就關掉的練習題，個人化日曆、記帳或語言練習工具能讓你每天真實使用，自然會想繼續優化。", "impact": "成就感會推動你把整個開發流程走完，這比背任何語法都重要。"}];
       let allNews = fallbackNews;
       let activeCat = 'all';
+      let visibleCount = 6;
+      const pageSize = 6;
 
       function renderNews() {
         const list = document.getElementById('newsList');
+        const count = document.getElementById('newsCount');
+        const more = document.getElementById('loadMoreNews');
         list.innerHTML = '';
         const filtered = activeCat === 'all' ? allNews : allNews.filter((n) => n.cat === activeCat);
-        filtered.forEach((item) => {
+        const visible = filtered.slice(0, visibleCount);
+        count.textContent = filtered.length
+          ? '顯示 ' + visible.length + ' / ' + filtered.length + ' 篇'
+          : '這個分類目前還沒有文章。';
+
+        visible.forEach((item) => {
           const card = document.createElement('article');
           card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:border-indigo-300 transition';
-          card.innerHTML =
-            '<div class="space-y-2">' +
-              '<div class="flex items-center justify-between text-xs">' +
-                '<span class="font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">' + item.catLabel + '</span>' +
-                '<span class="text-slate-400">' + item.date + '</span>' +
-              '</div>' +
-              '<h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug">' + item.title + '</h3>' +
-              '<p class="text-sm text-slate-600 leading-relaxed">' + item.summary + '</p>' +
-            '</div>' +
-            '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed">' +
-              '<strong class="text-slate-900">這對你的意義：</strong>' + item.impact +
-            '</div>';
+          const content = document.createElement('div');
+          content.className = 'space-y-2';
+          const meta = document.createElement('div');
+          meta.className = 'flex items-center justify-between text-xs';
+          const category = document.createElement('span');
+          category.className = 'font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full';
+          category.textContent = item.catLabel || 'AI 動態';
+          const date = document.createElement('time');
+          date.className = 'text-slate-400';
+          date.dateTime = item.date || '';
+          date.textContent = item.date || '';
+          meta.append(category, date);
+
+          const title = document.createElement('h3');
+          title.className = 'text-base sm:text-lg font-black text-slate-900 leading-snug';
+          title.textContent = item.title || '';
+          const summary = document.createElement('p');
+          summary.className = 'text-sm text-slate-600 leading-relaxed';
+          summary.textContent = item.summary || '';
+          content.append(meta, title, summary);
+
+          const impact = document.createElement('p');
+          impact.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed';
+          const label = document.createElement('strong');
+          label.className = 'text-slate-900';
+          label.textContent = '這對你的意義：';
+          impact.append(label, document.createTextNode(item.impact || ''));
+          card.append(content, impact);
           list.appendChild(card);
         });
+
+        more.classList.toggle('hidden', visibleCount >= filtered.length);
       }
+
+      document.getElementById('loadMoreNews').addEventListener('click', () => {
+        visibleCount += pageSize;
+        renderNews();
+      });
 
       document.querySelectorAll('.news-filter').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeCat = btn.getAttribute('data-cat');
+          visibleCount = pageSize;
           document.querySelectorAll('.news-filter').forEach((b) => {
             const active = b.getAttribute('data-cat') === activeCat;
             b.className = active
@@ -125,7 +162,9 @@
       fetch('data/news.json')
         .then((r) => (r.ok ? r.json() : fallbackNews))
         .then((data) => {
-          if (Array.isArray(data) && data.length) allNews = data;
+          if (Array.isArray(data) && data.length) {
+            allNews = data.slice().sort((a, b) => b.date.localeCompare(a.date));
+          }
           renderNews();
         })
         .catch(() => renderNews());
